@@ -1,0 +1,113 @@
+{
+  "info": {
+    "name": "Orders Insert Direct API",
+    "_postman_id": "d2f7b6a2-0000-4000-8000-000000000001",
+    "description": "Postman collection to call backend/api/orders_insert_direct_api.php (creates direct orders).\nSet the collection variable `base_url` to your server root (e.g. http://localhost/arevents_app).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost/arevents_app",
+      "type": "string",
+      "name": "base_url"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create Direct Order (multipart/form-data)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "user_id",
+              "value": "1",
+              "type": "text",
+              "description": "ID of the admin/employee creating the order (required)"
+            },
+            {
+              "key": "category_id",
+              "value": "",
+              "type": "text",
+              "description": "(optional) category id for filtering products"
+            },
+            {
+              "key": "order_category_id",
+              "value": "2",
+              "type": "text",
+              "description": "(optional) category id to store in orders table (use parent category id for serial numbering)"
+            },
+            {
+              "key": "client_name",
+              "value": "John Doe",
+              "type": "text",
+              "description": "Client name (required)"
+            },
+            {
+              "key": "phone",
+              "value": "0123456789",
+              "type": "text",
+              "description": "Client phone (required)"
+            },
+            {
+              "key": "address",
+              "value": "123 Example St, City",
+              "type": "text",
+              "description": "Client address (required)"
+            },
+            {
+              "key": "note",
+              "value": "Please deliver before 6pm",
+              "type": "text",
+              "description": "Optional note"
+            },
+            {
+              "key": "order_date",
+              "value": "",
+              "type": "text",
+              "description": "Optional order date/time. If empty server uses current datetime"
+            },
+            {
+              "key": "total",
+              "value": "150.50",
+              "type": "text",
+              "description": "Order total (number)"
+            },
+            {
+              "key": "order_details",
+              "value": "[{\"product_id\": 10, \"price\": 100, \"note\": \"Color: red\"}, {\"product_name_custom\": \"Custom Balloon\", \"price\": 50, \"note\": \"Text: Happy Birthday\"}]",
+              "type": "text",
+              "description": "JSON string array of order details. For dropdown products use product_id, for text/custom products use product_name_custom. Example: [{\"product_id\":10,\"price\":100},{\"product_name_custom\":\"Custom\",\"price\":50}]"
+            },
+            {
+              "key": "attachment",
+              "type": "file",
+              "src": ["<select file on import or after import>"] ,
+              "description": "Attach one or more files for the first order detail. You can add additional form-data entries with the same key (attachment) for multiple files or for multiple detail indices use attachment[0], attachment[1] etc. Postman will prompt to map files when sending."
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/backend/api/orders_insert_direct_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "backend",
+            "api",
+            "orders_insert_direct_api.php"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

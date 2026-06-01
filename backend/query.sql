@@ -1,0 +1,1 @@
+INSERT INTO `user_types` (`id`, `type_name`) VALUES (NULL, 'مساعد مدير');

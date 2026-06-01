@@ -1,0 +1,3600 @@
+{
+  "info": {
+    "_postman_id": "9ac3338d-4253-4977-be22-f7db34aceee8",
+    "name": "AREvents_v2",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "11016518",
+    "_collection_link": "https://go.postman.co/collection/11016518-9ac3338d-4253-4977-be22-f7db34aceee8?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Points fetch",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "client_id",
+              "value": "44",
+              "type": "text",
+              "uuid": "f0b04e72-8a57-4348-bcea-5fe2b7e7bc27"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/points_fetch_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "points_fetch_api.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Points Redeem QR",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "token",
+              "value": "AREvents_Mobile_App_Token_2024_Secure",
+              "type": "text",
+              "uuid": "f0b04e72-8a57-4348-bcea-5fe2b7e7bc27",
+              "description": "as is"
+            },
+            {
+              "key": "redemption_id",
+              "value": "",
+              "description": "redeem request id",
+              "type": "text",
+              "uuid": "2a0348e4-9a99-49da-af05-f7e44857ac4a"
+            },
+            {
+              "key": "client_id",
+              "value": "",
+              "type": "text",
+              "uuid": "e1400742-b91c-4c84-9f08-348e6a22e436"
+            },
+            {
+              "key": "points",
+              "value": "100",
+              "description": "how much points",
+              "type": "text",
+              "uuid": "548b557b-a5a9-43bf-970a-5b72833eb507"
+            },
+            {
+              "key": "user_id",
+              "value": "",
+              "description": "scanned by",
+              "type": "text",
+              "uuid": "00a366f9-9567-472e-b85c-eb361c2efd32",
+              "disabled": true
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/points_redeem_qr_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "points_redeem_qr_api.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Points Redeem Request",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "token",
+              "value": "AREvents_Mobile_App_Token_2024_Secure",
+              "type": "text",
+              "uuid": "f0b04e72-8a57-4348-bcea-5fe2b7e7bc27",
+              "description": "as is"
+            },
+            {
+              "key": "client_id",
+              "value": "44",
+              "type": "text",
+              "uuid": "e1400742-b91c-4c84-9f08-348e6a22e436"
+            },
+            {
+              "key": "points",
+              "value": "100",
+              "description": "how much points",
+              "type": "text",
+              "uuid": "548b557b-a5a9-43bf-970a-5b72833eb507"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/points_redeem_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "points_redeem_api.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Banner insert",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "user_id",
+              "value": "44",
+              "description": "for check if admin",
+              "type": "text",
+              "uuid": "00a366f9-9567-472e-b85c-eb361c2efd32"
+            },
+            {
+              "key": "image",
+              "type": "file",
+              "uuid": "48222a4a-0b1b-4942-a68c-72e9aa45ebd4",
+              "src": "/C:/Users/Tariq/Downloads/ezgif.com-crop.gif"
+            },
+            {
+              "key": "video",
+              "type": "file",
+              "uuid": "44dc9c91-1b9e-4854-a667-1f4a62f85c6f",
+              "src": "/C:/Users/Tariq/Downloads/Arevent_Intro.mp4"
+            },
+            {
+              "key": "is_active",
+              "value": "1",
+              "description": "1 = view it - 0 = not to view",
+              "type": "text",
+              "uuid": "6cbf215b-1137-4948-ad43-7cb56d45d73e"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/points_banner_create_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "points_banner_create_api.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Banner update",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "id",
+              "value": "",
+              "description": "bannar id",
+              "type": "text",
+              "uuid": "9909f61d-647d-4f04-8e9e-0750848acb84"
+            },
+            {
+              "key": "user_id",
+              "value": "",
+              "description": "for check if admin",
+              "type": "text",
+              "uuid": "00a366f9-9567-472e-b85c-eb361c2efd32"
+            },
+            {
+              "key": "image",
+              "type": "file",
+              "uuid": "48222a4a-0b1b-4942-a68c-72e9aa45ebd4",
+              "value": null
+            },
+            {
+              "key": "video",
+              "type": "file",
+              "uuid": "44dc9c91-1b9e-4854-a667-1f4a62f85c6f",
+              "value": null
+            },
+            {
+              "key": "is_active",
+              "value": "1",
+              "description": "1 = view it - 0 = not to view",
+              "type": "text",
+              "uuid": "6cbf215b-1137-4948-ad43-7cb56d45d73e"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/points_banner_update_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "points_banner_update_api.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Banner switch",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "id",
+              "value": "",
+              "description": "bannar id",
+              "type": "text",
+              "uuid": "9909f61d-647d-4f04-8e9e-0750848acb84"
+            },
+            {
+              "key": "user_id",
+              "value": "",
+              "description": "for check if admin",
+              "type": "text",
+              "uuid": "00a366f9-9567-472e-b85c-eb361c2efd32"
+            },
+            {
+              "key": "is_active",
+              "value": "1",
+              "description": "1 = view it - 0 = not to view",
+              "type": "text",
+              "uuid": "6cbf215b-1137-4948-ad43-7cb56d45d73e"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/points_banner_toggle_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "points_banner_toggle_api.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Banner fetch",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/points_banner_fetch_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "points_banner_fetch_api.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "login",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "phone",
+              "value": "0790000001",
+              "type": "text",
+              "uuid": "f0b04e72-8a57-4348-bcea-5fe2b7e7bc27"
+            },
+            {
+              "key": "password",
+              "value": "12345",
+              "type": "text",
+              "uuid": "0cc2fb65-7bb5-4bde-a3de-b30adbd020fc"
+            },
+            {
+              "key": "mobile_token",
+              "value": "123456789",
+              "type": "text",
+              "uuid": "749343a8-359e-4897-bec4-ff64ec8f43b0"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/users_login_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "users_login_api.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "signup",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "name",
+              "value": "TariqB",
+              "type": "text",
+              "uuid": "66f922c6-cc6d-4139-980c-4d4c42f111b1"
+            },
+            {
+              "key": "phone",
+              "value": "078001623333",
+              "type": "text",
+              "uuid": "f0b04e72-8a57-4348-bcea-5fe2b7e7bc27"
+            },
+            {
+              "key": "password",
+              "value": "12345",
+              "type": "text",
+              "uuid": "0cc2fb65-7bb5-4bde-a3de-b30adbd020fc"
+            },
+            {
+              "key": "mobile_token",
+              "value": "123456789",
+              "type": "text",
+              "uuid": "749343a8-359e-4897-bec4-ff64ec8f43b0",
+              "disabled": true
+            },
+            {
+              "key": "image",
+              "type": "file",
+              "uuid": "7951c909-6756-45ca-9446-ad5b1bd93d90",
+              "src": "postman-cloud:///1f08044b-fb7a-4360-b145-e05900a91fa7"
+            },
+            {
+              "key": "job_id",
+              "value": "1",
+              "type": "text",
+              "uuid": "0dc0e686-bea7-4c79-8805-ab828c87809a"
+            },
+            {
+              "key": "user_type_id",
+              "value": "2",
+              "description": "// optional for clients // req for users\n// 2 for user\n// 3 for client",
+              "type": "text",
+              "uuid": "cd11e70f-c0d8-4698-99fc-9520bcbf6659"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/users_signup_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "users_signup_api.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "update profile",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "user_id",
+              "value": "1",
+              "type": "text",
+              "uuid": "9d2d577e-da49-4994-85cd-f963c95fb6ff"
+            },
+            {
+              "key": "name",
+              "value": "Tariq",
+              "type": "text",
+              "uuid": "66f922c6-cc6d-4139-980c-4d4c42f111b1",
+              "disabled": true
+            },
+            {
+              "key": "phone",
+              "value": "0780016233",
+              "type": "text",
+              "uuid": "f0b04e72-8a57-4348-bcea-5fe2b7e7bc27",
+              "disabled": true
+            },
+            {
+              "key": "password",
+              "value": "12345",
+              "type": "text",
+              "uuid": "0cc2fb65-7bb5-4bde-a3de-b30adbd020fc",
+              "disabled": true
+            },
+            {
+              "key": "image",
+              "type": "file",
+              "uuid": "41327efa-94f3-44ea-b489-5a54e875db8f",
+              "src": "postman-cloud:///1f037e3b-f097-4fa0-bf47-6ba2ffb7f2d8",
+              "disabled": true
+            },
+            {
+              "key": "mobile_token",
+              "value": "",
+              "description": "// required only for logout",
+              "type": "text",
+              "uuid": "c1dddcc3-75a6-4893-a710-6d30328adb97"
+            },
+            {
+              "key": "is_active",
+              "value": "1",
+              "description": "// optional for admin update",
+              "type": "text",
+              "disabled": true
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/users_update_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "users_update_api.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Complaint_insert",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "job_id",
+              "value": "1",
+              "type": "text",
+              "uuid": "9d2d577e-da49-4994-85cd-f963c95fb6ff"
+            },
+            {
+              "key": "client_id",
+              "value": "18",
+              "type": "text",
+              "uuid": "66f922c6-cc6d-4139-980c-4d4c42f111b1"
+            },
+            {
+              "key": "complaint_text",
+              "value": "الاوردر غلط",
+              "type": "text",
+              "uuid": "f0b04e72-8a57-4348-bcea-5fe2b7e7bc27"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/customer_complaints_insert_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "customer_complaints_insert_api.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Complaint_fetch",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "job_id",
+              "value": "1",
+              "type": "text",
+              "uuid": "9d2d577e-da49-4994-85cd-f963c95fb6ff"
+            },
+            {
+              "key": "client_id",
+              "value": "18",
+              "type": "text",
+              "uuid": "66f922c6-cc6d-4139-980c-4d4c42f111b1"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/customer_complaints_fetch_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "customer_complaints_fetch_api.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "OTP SMS",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "phone",
+              "value": "0780016233",
+              "type": "text",
+              "uuid": "f0b04e72-8a57-4348-bcea-5fe2b7e7bc27"
+            },
+            {
+              "key": "code",
+              "value": "962",
+              "type": "text",
+              "uuid": "0cc2fb65-7bb5-4bde-a3de-b30adbd020fc"
+            },
+            {
+              "key": "new_user",
+              "value": "false",
+              "description": "true for signup + false for reset pass",
+              "type": "text",
+              "uuid": "bf1d90c2-b318-4116-890b-49422ed59ae7"
+            },
+            {
+              "key": "client_name",
+              "value": "",
+              "type": "text",
+              "uuid": "95365c2c-29f9-45a5-942c-4a4b27f67240"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/otp_sms.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "otp_sms.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "User Block check",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "id",
+              "value": "18",
+              "type": "text",
+              "uuid": "bf1d90c2-b318-4116-890b-49422ed59ae7"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/users_check_block.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "users_check_block.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "User reset password",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "user_id",
+              "value": "18",
+              "type": "text",
+              "uuid": "bf1d90c2-b318-4116-890b-49422ed59ae7"
+            },
+            {
+              "key": "password",
+              "value": "12345678",
+              "type": "text",
+              "uuid": "9133ff4e-6e0a-4c2a-b5c8-9000350e7c64"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/users_reset_password_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "users_reset_password_api.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Order add",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "client_id",
+              "value": "18",
+              "type": "text",
+              "uuid": "a6678f8a-04a4-49be-8978-d59fd46e9c6f",
+              "description": "// req"
+            },
+            {
+              "key": "user_id",
+              "value": "6",
+              "type": "text",
+              "uuid": "3d5da565-7fd3-48fc-8843-b7ac156b8b71",
+              "description": "// req"
+            },
+            {
+              "key": "category_id",
+              "value": "1",
+              "type": "text",
+              "uuid": "ae84c1cc-12b6-49e8-a0c0-fe6f69a3ca66"
+            },
+            {
+              "key": "phone",
+              "value": "0780016233",
+              "type": "text",
+              "uuid": "e72238f1-42cb-43fd-befc-3ee98a772947",
+              "description": "// req"
+            },
+            {
+              "key": "address",
+              "value": "Amman",
+              "type": "text",
+              "uuid": "422e7f87-c594-4139-b207-778a474e4ac2",
+              "description": "// req"
+            },
+            {
+              "key": "note",
+              "type": "text",
+              "uuid": "ec6dbb49-1951-4cb5-8994-201933091fa6",
+              "value": "مستعجل",
+              "description": "// opt for order"
+            },
+            {
+              "key": "total",
+              "value": "20",
+              "type": "text",
+              "uuid": "456f8d4b-f32b-4ffe-9d4a-f8e3154f207a"
+            },
+            {
+              "key": "order_details",
+              "value": "[{\"product_id\":1,\"price\":150,\"note\":\"Item A\"},{\"product_id\":2,\"price\":100.75,\"note\":\"Item B\"}]\t",
+              "type": "text",
+              "uuid": "e4dac114-1728-49d8-8ffa-1f9efb1c633c",
+              "description": "JSON for order details"
+            },
+            {
+              "key": "attachment[]",
+              "type": "file",
+              "uuid": "85719636-6b2e-420d-8ac4-d9b2da12e77b",
+              "description": "for each order",
+              "src": [
+                "postman-cloud:///1f037e3b-f097-4fa0-bf47-6ba2ffb7f2d8",
+                "/C:/Users/Tariq/Desktop/Bubbles Test Result.pdf"
+              ]
+            },
+            {
+              "key": "order_date",
+              "value": "2025-09-01 13:55:13",
+              "type": "text",
+              "uuid": "ec45e21c-fce0-490a-ac6e-e8204e155afc"
+            },
+            {
+              "key": "latitude",
+              "value": "",
+              "type": "text",
+              "uuid": "fbbdc37a-7bca-48b8-8960-1d90510d9a55"
+            },
+            {
+              "key": "longitude",
+              "value": "",
+              "type": "text",
+              "uuid": "5c814417-31e2-4eb3-9bb3-0eee3cafdab4"
+            },
+            {
+              "key": "period",
+              "value": "",
+              "type": "text",
+              "description": "Farm order period id",
+              "disabled": true
+            },
+            {
+              "key": "period_date",
+              "value": "",
+              "type": "text",
+              "description": "Farm date format YYYY-MM-DD",
+              "disabled": true
+            },
+            {
+              "key": "payment_method_id",
+              "value": "1",
+              "type": "text",
+              "description": "Optional selected payment method",
+              "disabled": true
+            },
+            {
+              "key": "reject_reason",
+              "value": "",
+              "type": "text",
+              "description": "Optional rejection reason",
+              "disabled": true
+            },
+            {
+              "key": "client_name",
+              "value": "",
+              "type": "text",
+              "description": "Optional client name",
+              "disabled": true
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/orders_insert_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "orders_insert_api.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Order fetch",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "user_id",
+              "value": "60",
+              "type": "text",
+              "uuid": "3d5da565-7fd3-48fc-8843-b7ac156b8b71",
+              "description": "// opt",
+              "disabled": true
+            },
+            {
+              "key": "client_id",
+              "value": "18",
+              "description": "// opt",
+              "type": "text",
+              "uuid": "8090be89-9eda-4692-a0f4-70be174d92d8",
+              "disabled": true
+            },
+            {
+              "key": "job_id",
+              "value": "4",
+              "description": "// opt",
+              "type": "text",
+              "uuid": "442c5cb0-4e33-46a9-8ef3-d94173c9998c",
+              "disabled": true
+            },
+            {
+              "key": "order_id",
+              "value": "662",
+              "description": "// opt",
+              "type": "text",
+              "uuid": "f955de70-ca12-41a3-bb53-03c5db3386a7"
+            },
+            {
+              "key": "status_id",
+              "value": "2",
+              "description": "// opt",
+              "type": "text",
+              "uuid": "5dac41e1-acf1-4e37-a725-6d2143aa6fcf",
+              "disabled": true
+            },
+            {
+              "key": "category_id",
+              "value": "",
+              "description": "// opt",
+              "type": "text",
+              "disabled": true
+            },
+            {
+              "key": "order_date_from",
+              "value": "",
+              "description": "// opt YYYY-MM-DD",
+              "type": "text",
+              "disabled": true
+            },
+            {
+              "key": "order_date_to",
+              "value": "",
+              "description": "// opt YYYY-MM-DD",
+              "type": "text",
+              "disabled": true
+            },
+            {
+              "key": "sort_order",
+              "value": "DESC",
+              "description": "// opt ASC|DESC",
+              "type": "text",
+              "disabled": true
+            },
+            {
+              "key": "order_number",
+              "value": "",
+              "description": "// opt",
+              "type": "text",
+              "disabled": true
+            },
+            {
+              "key": "address",
+              "value": "",
+              "description": "// opt",
+              "type": "text",
+              "disabled": true
+            },
+            {
+              "key": "is_scanned",
+              "value": "",
+              "description": "// opt 0|1",
+              "type": "text",
+              "disabled": true
+            },
+            {
+              "key": "phone",
+              "value": "",
+              "description": "// opt",
+              "type": "text",
+              "disabled": true
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/orders_fetch_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "orders_fetch_api.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Order Status",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "order_id",
+              "value": "2",
+              "type": "text",
+              "uuid": "3d5da565-7fd3-48fc-8843-b7ac156b8b71",
+              "description": "// required (any user)"
+            },
+            {
+              "key": "status_id",
+              "value": "7",
+              "description": "// required\n1- جاري العمل\n2- جاهز\n3- جاري التوصيل\n4- تم الاستلام\n5- ملغي",
+              "type": "text",
+              "uuid": "f454dacf-5b64-4254-8baa-c6efe792dd15"
+            },
+            {
+              "key": "reject_reason",
+              "value": "غيرت رأي",
+              "description": "// requiered when status 5 + 7",
+              "type": "text",
+              "uuid": "86c25a21-f778-473e-aab0-b5100f87b520"
+            },
+            {
+              "key": "payment_method_id",
+              "value": "1",
+              "description": "// opt",
+              "type": "text",
+              "uuid": "45eb7cba-c6f6-45ae-a23c-6d18c9e1ede7",
+              "disabled": true
+            },
+            {
+              "key": "user_id",
+              "value": "2",
+              "type": "text",
+              "uuid": "4f0ca987-c912-428c-b4e3-7ebee6dadcc0"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/orders_status_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "orders_status_api.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "product add",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "name",
+              "value": "Product 1",
+              "type": "text",
+              "uuid": "a6678f8a-04a4-49be-8978-d59fd46e9c6f"
+            },
+            {
+              "key": "category_id",
+              "value": "1",
+              "type": "text",
+              "uuid": "3d5da565-7fd3-48fc-8843-b7ac156b8b71"
+            },
+            {
+              "key": "description",
+              "value": "Product Description",
+              "type": "text",
+              "uuid": "e72238f1-42cb-43fd-befc-3ee98a772947"
+            },
+            {
+              "key": "price",
+              "value": "10",
+              "type": "text",
+              "uuid": "422e7f87-c594-4139-b207-778a474e4ac2"
+            },
+            {
+              "key": "video",
+              "type": "file",
+              "uuid": "ec6dbb49-1951-4cb5-8994-201933091fa6",
+              "value": null
+            },
+            {
+              "key": "options",
+              "value": "json format",
+              "type": "text",
+              "uuid": "456f8d4b-f32b-4ffe-9d4a-f8e3154f207a"
+            },
+            {
+              "key": "is_best_seller",
+              "value": "1",
+              "type": "text",
+              "uuid": "c3ce6d74-a6bc-433c-bd54-ea6282d35d7e"
+            },
+            {
+              "key": "is_weekly_offer",
+              "value": "1",
+              "type": "text",
+              "uuid": "e4dac114-1728-49d8-8ffa-1f9efb1c633c"
+            },
+            {
+              "key": "main_image",
+              "type": "file",
+              "uuid": "c5075212-7fb6-4df6-ad98-677716f0ecff",
+              "src": "postman-cloud:///1f037e3b-f097-4fa0-bf47-6ba2ffb7f2d8"
+            },
+            {
+              "key": "additional_images[]",
+              "type": "file",
+              "uuid": "85719636-6b2e-420d-8ac4-d9b2da12e77b",
+              "src": [
+                "postman-cloud:///1f08044b-fb7a-4360-b145-e05900a91fa7",
+                "postman-cloud:///1f037e3b-f097-4fa0-bf47-6ba2ffb7f2d8"
+              ]
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/product_insert_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "product_insert_api.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "product edit",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "product_id",
+              "value": "99",
+              "type": "text",
+              "uuid": "b9cd80d3-36d2-48cf-936e-3fc5559548bd"
+            },
+            {
+              "key": "name",
+              "value": "Product 1",
+              "type": "text",
+              "uuid": "a6678f8a-04a4-49be-8978-d59fd46e9c6f",
+              "disabled": true
+            },
+            {
+              "key": "category_id",
+              "value": "1",
+              "type": "text",
+              "uuid": "3d5da565-7fd3-48fc-8843-b7ac156b8b71",
+              "disabled": true
+            },
+            {
+              "key": "description",
+              "value": "Product Description",
+              "type": "text",
+              "uuid": "e72238f1-42cb-43fd-befc-3ee98a772947",
+              "disabled": true
+            },
+            {
+              "key": "price",
+              "value": "10",
+              "type": "text",
+              "uuid": "422e7f87-c594-4139-b207-778a474e4ac2",
+              "disabled": true
+            },
+            {
+              "key": "video",
+              "type": "file",
+              "uuid": "ec6dbb49-1951-4cb5-8994-201933091fa6",
+              "value": null,
+              "disabled": true
+            },
+            {
+              "key": "options",
+              "value": "json format",
+              "type": "text",
+              "uuid": "456f8d4b-f32b-4ffe-9d4a-f8e3154f207a",
+              "disabled": true
+            },
+            {
+              "key": "is_best_seller",
+              "value": "1",
+              "type": "text",
+              "uuid": "c3ce6d74-a6bc-433c-bd54-ea6282d35d7e",
+              "disabled": true
+            },
+            {
+              "key": "is_weekly_offer",
+              "value": "1",
+              "type": "text",
+              "uuid": "e4dac114-1728-49d8-8ffa-1f9efb1c633c",
+              "disabled": true
+            },
+            {
+              "key": "main_image",
+              "type": "file",
+              "uuid": "c5075212-7fb6-4df6-ad98-677716f0ecff",
+              "src": "postman-cloud:///1f037e3b-f097-4fa0-bf47-6ba2ffb7f2d8",
+              "disabled": true
+            },
+            {
+              "key": "additional_images[]",
+              "type": "file",
+              "uuid": "a372391f-8abd-4b6d-b8ef-d9e4521c2c36",
+              "src": [
+                "postman-cloud:///1f08044b-fb7a-4360-b145-e05900a91fa7",
+                "postman-cloud:///1f037e3b-f097-4fa0-bf47-6ba2ffb7f2d8"
+              ],
+              "disabled": true
+            },
+            {
+              "key": "sort_order",
+              "value": "1",
+              "type": "text",
+              "uuid": "fb164d4e-49fa-41b1-a941-8f28b89a2d6e",
+              "disabled": true
+            },
+            {
+              "key": "delete_additional_images[]",
+              "value": "1762087930_image_picker_1AB03BBA-E2D6-4E8C-8AC8-47C3C5116C21-14041-0000034BB7B470C9.jpg",
+              "description": "// list of images name\n\"delete_additional_images\": image10, image11, image15",
+              "type": "text",
+              "uuid": "437eeb8a-4057-462c-aa46-8c674c25acfd"
+            },
+            {
+              "key": "qty",
+              "value": "",
+              "type": "text",
+              "description": "Optional stock quantity",
+              "disabled": true
+            },
+            {
+              "key": "delete_main_image",
+              "value": "0",
+              "type": "text",
+              "description": "1 to remove existing main image",
+              "disabled": true
+            },
+            {
+              "key": "delete_video",
+              "value": "0",
+              "type": "text",
+              "description": "1 to remove existing video",
+              "disabled": true
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/product_update_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "product_update_api.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "product delete",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "product_id",
+              "value": "1",
+              "type": "text",
+              "uuid": "3d5da565-7fd3-48fc-8843-b7ac156b8b71"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/product_delete_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "product_delete_api.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "product fetch",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "category_id",
+              "value": "38",
+              "type": "text",
+              "uuid": "3d5da565-7fd3-48fc-8843-b7ac156b8b71",
+              "description": "remove it for all products or enable it for category products"
+            },
+            {
+              "key": "is_best_seller",
+              "value": "1",
+              "description": "1 or empty",
+              "type": "text",
+              "uuid": "442c5cb0-4e33-46a9-8ef3-d94173c9998c",
+              "disabled": true
+            },
+            {
+              "key": "is_weekly_offer",
+              "value": "1",
+              "description": "1 or empty",
+              "type": "text",
+              "uuid": "f955de70-ca12-41a3-bb53-03c5db3386a7",
+              "disabled": true
+            },
+            {
+              "key": "product_id",
+              "value": "4",
+              "description": "// optional",
+              "type": "text",
+              "uuid": "6e49bea5-7baf-4fb2-9856-288c0e4d4293",
+              "disabled": true
+            },
+            {
+              "key": "client_id",
+              "value": "14",
+              "description": "// optional for is_fav",
+              "type": "text",
+              "uuid": "bcd704a8-0ade-455d-99f1-2f4c11b05f87",
+              "disabled": true
+            },
+            {
+              "key": "job_id",
+              "value": "1",
+              "type": "text",
+              "uuid": "bf7ec2b1-72fc-4ec8-a327-2f61513d2fcb",
+              "disabled": true
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/product_fetch_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "product_fetch_api.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Notification send",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "title",
+              "value": "Hello",
+              "type": "text",
+              "uuid": "3d5da565-7fd3-48fc-8843-b7ac156b8b71"
+            },
+            {
+              "key": "description",
+              "value": "Hello everyone",
+              "type": "text",
+              "uuid": "442c5cb0-4e33-46a9-8ef3-d94173c9998c"
+            },
+            {
+              "key": "product_id",
+              "value": "4",
+              "description": "// optional for product notification",
+              "type": "text",
+              "uuid": "6e49bea5-7baf-4fb2-9856-288c0e4d4293",
+              "disabled": true
+            },
+            {
+              "key": "category_id",
+              "value": "30",
+              "description": "// optional for category notification",
+              "type": "text",
+              "uuid": "bcd704a8-0ade-455d-99f1-2f4c11b05f87",
+              "disabled": true
+            },
+            {
+              "key": "image",
+              "type": "file",
+              "uuid": "ec971bce-dcef-4087-b513-719f75d8d96f",
+              "src": "postman-cloud:///1f08044b-fb7a-4360-b145-e05900a91fa7"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/notifications_insert_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "notifications_insert_api.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Notification fetch",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/notifications_fetch_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "notifications_fetch_api.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "fav fetch",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "client_id",
+              "value": "14",
+              "type": "text",
+              "uuid": "3d5da565-7fd3-48fc-8843-b7ac156b8b71",
+              "description": "// optional"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/favourite_fetch_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "favourite_fetch_api.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "fav insert",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "client_id",
+              "value": "14",
+              "type": "text",
+              "uuid": "3d5da565-7fd3-48fc-8843-b7ac156b8b71",
+              "description": "// required (any user)"
+            },
+            {
+              "key": "product_id",
+              "value": "4",
+              "description": "// required",
+              "type": "text",
+              "uuid": "f454dacf-5b64-4254-8baa-c6efe792dd15"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/favourite_insert_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "favourite_insert_api.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "user update info",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "user_id",
+              "value": "19",
+              "type": "text",
+              "uuid": "3d5da565-7fd3-48fc-8843-b7ac156b8b71",
+              "description": "// required (any user)"
+            },
+            {
+              "key": "name",
+              "value": "ahmad1",
+              "type": "text",
+              "uuid": "f454dacf-5b64-4254-8baa-c6efe792dd15"
+            },
+            {
+              "key": "phone",
+              "value": "077799999",
+              "type": "text",
+              "uuid": "bba9b2d1-67c6-4460-bef3-27e6bc2fa64a"
+            },
+            {
+              "key": "password",
+              "value": "",
+              "type": "text",
+              "uuid": "ddcd75b6-4464-4857-b66b-eccc96f72156"
+            },
+            {
+              "key": "image",
+              "type": "file",
+              "uuid": "7bc7b4e5-3396-4a98-921d-c1cae8c3ea17",
+              "value": null
+            },
+            {
+              "key": "job_id",
+              "value": "1",
+              "type": "text",
+              "uuid": "f087a167-42a8-4dde-8a0d-84a4e01d6ddc"
+            },
+            {
+              "key": "is_active",
+              "value": "1",
+              "type": "text",
+              "uuid": "2aacbf0f-d7a6-4e23-8c28-bf8b6814b5b6"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/users_update_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "users_update_api.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "User Fetch",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/user_fetch_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "user_fetch_api.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Category add",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "name",
+              "value": "Category 1",
+              "type": "text",
+              "uuid": "a6678f8a-04a4-49be-8978-d59fd46e9c6f"
+            },
+            {
+              "key": "parent_id",
+              "value": "1",
+              "type": "text",
+              "uuid": "3d5da565-7fd3-48fc-8843-b7ac156b8b71",
+              "description": "1 for balloon\n2 for events\n3 for farms\n4 for prints\n5 for childs\n6 for flowers"
+            },
+            {
+              "key": "image",
+              "type": "file",
+              "uuid": "c5075212-7fb6-4df6-ad98-677716f0ecff",
+              "src": "postman-cloud:///1f037e3b-f097-4fa0-bf47-6ba2ffb7f2d8"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/category_insert_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "category_insert_api.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Category edit",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "category_id",
+              "value": "6",
+              "description": "// main category",
+              "type": "text",
+              "uuid": "8627e6dc-582f-41f3-a67c-19eadb44ff4c"
+            },
+            {
+              "key": "name",
+              "value": "Category 1",
+              "type": "text",
+              "uuid": "a6678f8a-04a4-49be-8978-d59fd46e9c6f",
+              "disabled": true
+            },
+            {
+              "key": "parent_id",
+              "value": "1",
+              "type": "text",
+              "uuid": "3d5da565-7fd3-48fc-8843-b7ac156b8b71",
+              "description": "1 for balloon\n2 for events\n3 for farms\n4 for prints\n5 for childs\n6 for flowers",
+              "disabled": true
+            },
+            {
+              "key": "image",
+              "type": "file",
+              "uuid": "c5075212-7fb6-4df6-ad98-677716f0ecff",
+              "src": "postman-cloud:///1f037e3b-f097-4fa0-bf47-6ba2ffb7f2d8",
+              "disabled": true
+            },
+            {
+              "key": "notify_admin",
+              "value": "0",
+              "description": "// 0 for off & 1 for on",
+              "type": "text",
+              "uuid": "12ce5990-6c31-4da7-aae7-4867aebac922"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/category_update_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "category_update_api.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Category fetch",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "parent_id",
+              "value": "0\n",
+              "description": "// remove it if you want to retrieve all\n// 0 for parent categories",
+              "type": "text",
+              "uuid": "03d6a5e1-4f4d-4fc2-a2dc-3e019160f43f"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/category_fetch_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "category_fetch_api.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Category delete",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "category_id",
+              "value": "10000",
+              "type": "text",
+              "uuid": "03d6a5e1-4f4d-4fc2-a2dc-3e019160f43f"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/category_delete_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "category_delete_api.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Jobs",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "client_id",
+              "value": "1",
+              "type": "text",
+              "uuid": "f023085d-5b3e-4b26-b274-e9e70d44f2bd"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/jobs_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "jobs_api.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Welcome Message update",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "message",
+              "type": "file",
+              "uuid": "f023085d-5b3e-4b26-b274-e9e70d44f2bd",
+              "src": "postman-cloud:///1f08044b-fb7a-4360-b145-e05900a91fa7"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/welcome_message_update.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "welcome_message_update.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Welcome Message Fetch",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/welcome_message_fetch_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "welcome_message_fetch_api.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Payment Methods",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "is_active",
+              "value": "1",
+              "type": "text",
+              "uuid": "f023085d-5b3e-4b26-b274-e9e70d44f2bd",
+              "description": "// opt"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/payment_method_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "payment_method_api.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Conversations Count",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/conversations_count_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "conversations_count_api.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Chat fav",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "conversation_id",
+              "value": "1",
+              "type": "text",
+              "uuid": "032b6d61-4535-4f7a-a5ca-5db7389b6561"
+            },
+            {
+              "key": "favorite",
+              "value": "1",
+              "description": "1 for mark fav and 0 for unmark fav",
+              "type": "text",
+              "uuid": "765b5aa8-4f4d-426f-b7f1-ee04bd5789a3"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/conversation_favorite_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "conversation_favorite_api.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Chat client block",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "user_id",
+              "value": "18",
+              "type": "text",
+              "uuid": "032b6d61-4535-4f7a-a5ca-5db7389b6561",
+              "description": "Client id"
+            },
+            {
+              "key": "block",
+              "value": "1",
+              "description": "1 for block and 0 for unblock",
+              "type": "text",
+              "uuid": "765b5aa8-4f4d-426f-b7f1-ee04bd5789a3"
+            },
+            {
+              "key": "reason",
+              "value": "غير مهذب",
+              "type": "text",
+              "uuid": "6648474e-da15-4bd6-be85-2fec634f5d42"
+            },
+            {
+              "key": "by",
+              "value": "3",
+              "description": "// required",
+              "type": "text",
+              "uuid": "b8055f9a-101b-4948-8eb8-156ecdf9f63c"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/users_blocked_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "users_blocked_api.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Chat Read",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "conversation_id",
+              "value": "1",
+              "type": "text",
+              "uuid": "032b6d61-4535-4f7a-a5ca-5db7389b6561"
+            },
+            {
+              "key": "user_id",
+              "value": "1",
+              "description": "for 6 types of user and Admin (7 types)",
+              "type": "text",
+              "uuid": "9066aa21-eedf-487e-b8f6-494ed9253cbd"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/conversation_replies_read_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "conversation_replies_read_api.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Client chat message",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "client_id",
+              "value": "18",
+              "type": "text",
+              "uuid": "4a436ab8-9261-438f-a988-28671a6ee0db"
+            },
+            {
+              "key": "user_id",
+              "value": "2",
+              "type": "text",
+              "uuid": "360d8bcc-3a59-4dcb-a7c1-0f17657d230d"
+            },
+            {
+              "key": "message",
+              "value": "TT",
+              "type": "text",
+              "uuid": "a448b430-8d38-4dc6-93ee-5d2e6ac267d0"
+            },
+            {
+              "key": "message_type",
+              "description": "pdf - voice - image - text - location - custom - product - video - order - client_order",
+              "type": "text",
+              "uuid": "756c8000-ca25-4a5c-9328-c4685176ef3a",
+              "value": "image"
+            },
+            {
+              "key": "attachment",
+              "type": "file",
+              "uuid": "8dffe2f4-0ed5-429f-825b-dd8dfb3906a0",
+              "src": "postman-cloud:///1f037e3b-f097-4fa0-bf47-6ba2ffb7f2d8"
+            },
+            {
+              "key": "created_by",
+              "value": "2",
+              "description": "user_id or client_id",
+              "type": "text",
+              "uuid": "b07c0b9b-defe-4ec0-8b5d-312c4b4ca3e0"
+            },
+            {
+              "key": "sender_id",
+              "value": "18",
+              "type": "text",
+              "uuid": "5fea8a49-2337-4711-ba50-67ed2b73e4e5"
+            },
+            {
+              "key": "category_id",
+              "value": "2",
+              "description": "conversation category id",
+              "type": "text",
+              "uuid": "9bce53f0-0f98-476e-8e3e-f12e07d2a08f"
+            },
+            {
+              "key": "order_status",
+              "value": "",
+              "description": "if message type 'order'",
+              "type": "text",
+              "uuid": "09bf2ca5-7505-4fc0-bb94-1f949cd03479",
+              "disabled": true
+            },
+            {
+              "key": "reply_to_message_id",
+              "value": "",
+              "description": "conversation_reply_id for reply",
+              "type": "text",
+              "uuid": "a65d090c-9f0b-473c-a0ca-ae6c395508d7"
+            },
+            {
+              "key": "latitude",
+              "value": "",
+              "description": "Required when message_type=location",
+              "type": "text",
+              "disabled": true
+            },
+            {
+              "key": "longitude",
+              "value": "",
+              "description": "Required when message_type=location",
+              "type": "text",
+              "disabled": true
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/conversation_reply_mobile_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "conversation_reply_mobile_api.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Client order approve",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "client_id",
+              "value": "18",
+              "type": "text",
+              "uuid": "4a436ab8-9261-438f-a988-28671a6ee0db",
+              "description": "// required for his name on notification"
+            },
+            {
+              "key": "message_type",
+              "value": "client_order",
+              "description": "order or client_order",
+              "type": "text",
+              "uuid": "756c8000-ca25-4a5c-9328-c4685176ef3a"
+            },
+            {
+              "key": "reply_id",
+              "value": "525",
+              "description": "// required ",
+              "type": "text",
+              "uuid": "b07c0b9b-defe-4ec0-8b5d-312c4b4ca3e0"
+            },
+            {
+              "key": "order_status",
+              "value": "2",
+              "type": "text",
+              "uuid": "5fea8a49-2337-4711-ba50-67ed2b73e4e5",
+              "description": "1 for approve, 2 for reject, 0 not yet"
+            },
+            {
+              "key": "reject_reason",
+              "value": "why",
+              "type": "text",
+              "uuid": "116caaef-ab90-4b55-b3f2-f73306be7457"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/conversation_reply_update_mobile_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "conversation_reply_update_mobile_api.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Chat fetch",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "job_id",
+              "value": "5",
+              "type": "text",
+              "uuid": "8b0dc8a3-9fbd-4600-aaa2-cd132e76cd2c"
+            },
+            {
+              "key": "user_id",
+              "value": "1",
+              "type": "text",
+              "description": "Requesting user id"
+            },
+            {
+              "key": "user_type_id",
+              "value": "1",
+              "type": "text",
+              "description": "1=admin 2=employee 3=client"
+            },
+            {
+              "key": "conversation_id",
+              "value": "90",
+              "type": "text",
+              "uuid": "7f9c81e8-faa4-4246-a7e7-1ced77bd0dc3",
+              "disabled": true
+            },
+            {
+              "key": "is_favorite",
+              "value": "0",
+              "description": "opt",
+              "type": "text",
+              "uuid": "a2785466-33cc-4f09-b6ed-d0cacf9a212c",
+              "disabled": true
+            },
+            {
+              "key": "is_blocked",
+              "value": "1",
+              "description": "opt",
+              "type": "text",
+              "uuid": "9c4cf501-5308-4cb0-8cfa-dfa3c540c049",
+              "disabled": true
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/conversation_fetch_list_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "conversation_fetch_list_api.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Chat fetch v2",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "job_id",
+              "value": "5",
+              "type": "text",
+              "uuid": "8b0dc8a3-9fbd-4600-aaa2-cd132e76cd2c"
+            },
+            {
+              "key": "user_id",
+              "value": "1",
+              "type": "text",
+              "description": "Requesting user id"
+            },
+            {
+              "key": "user_type_id",
+              "value": "1",
+              "type": "text",
+              "description": "1=admin 2=employee 3=client"
+            },
+            {
+              "key": "conversation_id",
+              "value": "90",
+              "type": "text",
+              "uuid": "7f9c81e8-faa4-4246-a7e7-1ced77bd0dc3",
+              "disabled": true
+            },
+            {
+              "key": "is_favorite",
+              "value": "0",
+              "description": "opt",
+              "type": "text",
+              "uuid": "a2785466-33cc-4f09-b6ed-d0cacf9a212c",
+              "disabled": true
+            },
+            {
+              "key": "is_blocked",
+              "value": "1",
+              "description": "opt",
+              "type": "text",
+              "uuid": "9c4cf501-5308-4cb0-8cfa-dfa3c540c049",
+              "disabled": true
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/conversation_fetch_list_api_v2.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "conversation_fetch_list_api_v2.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Chat fetch v3",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "job_id",
+              "value": "5",
+              "type": "text",
+              "uuid": "8b0dc8a3-9fbd-4600-aaa2-cd132e76cd2c"
+            },
+            {
+              "key": "user_id",
+              "value": "1",
+              "type": "text",
+              "description": "Requesting user id"
+            },
+            {
+              "key": "user_type_id",
+              "value": "1",
+              "type": "text",
+              "description": "1=admin 2=employee 3=client"
+            },
+            {
+              "key": "client_id",
+              "value": "",
+              "type": "text",
+              "description": "v3: filter by client (optional)",
+              "disabled": true
+            },
+            {
+              "key": "conversation_id",
+              "value": "90",
+              "type": "text",
+              "uuid": "7f9c81e8-faa4-4246-a7e7-1ced77bd0dc3",
+              "disabled": true
+            },
+            {
+              "key": "is_favorite",
+              "value": "0",
+              "description": "opt",
+              "type": "text",
+              "uuid": "a2785466-33cc-4f09-b6ed-d0cacf9a212c",
+              "disabled": true
+            },
+            {
+              "key": "is_blocked",
+              "value": "1",
+              "description": "opt",
+              "type": "text",
+              "uuid": "9c4cf501-5308-4cb0-8cfa-dfa3c540c049",
+              "disabled": true
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/conversation_fetch_list_api_v3.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "conversation_fetch_list_api_v3.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Chat unread fetch count",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "job_id",
+              "value": "5",
+              "type": "text",
+              "uuid": "8b0dc8a3-9fbd-4600-aaa2-cd132e76cd2c"
+            },
+            {
+              "key": "client_id",
+              "value": "37",
+              "type": "text",
+              "uuid": "7f9c81e8-faa4-4246-a7e7-1ced77bd0dc3",
+              "disabled": true
+            },
+            {
+              "key": "is_favorite",
+              "value": "0",
+              "description": "opt",
+              "type": "text",
+              "uuid": "a2785466-33cc-4f09-b6ed-d0cacf9a212c",
+              "disabled": true
+            },
+            {
+              "key": "is_blocked",
+              "value": "0",
+              "description": "opt",
+              "type": "text",
+              "uuid": "9c4cf501-5308-4cb0-8cfa-dfa3c540c049",
+              "disabled": true
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/conversation_unread_count.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "conversation_unread_count.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Client Chat fetch",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "client_id",
+              "value": "18",
+              "type": "text",
+              "uuid": "f023085d-5b3e-4b26-b274-e9e70d44f2bd"
+            },
+            {
+              "key": "job_id",
+              "value": "5",
+              "type": "text",
+              "uuid": "deee27f9-01f4-46ec-9868-536840671c3b"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/conversation_fetch_list_client_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "conversation_fetch_list_client_api.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Chat client block fetch",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "job_id",
+              "value": "1",
+              "type": "text",
+              "uuid": "90b48740-74f4-4e8e-9886-13a8bbcea22d"
+            },
+            {
+              "key": "conversation_id",
+              "value": "7",
+              "type": "text",
+              "uuid": "694efd2b-dddc-4b65-8f9f-7fb0a277ebc1",
+              "disabled": true
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/users_fetch_blocked_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "users_fetch_blocked_api.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Chat fav fetch",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "job_id",
+              "value": "1",
+              "type": "text",
+              "uuid": "47f3f929-e3ea-4343-ba30-127aee59797d",
+              "disabled": true
+            },
+            {
+              "key": "conversation_id",
+              "value": "13",
+              "type": "text",
+              "uuid": "305fc59d-b2b7-4ad2-b727-28fdf28f6df0"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/conversation_fetch_favorite_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "conversation_fetch_favorite_api.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Client Order Insert",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "multipart/form-data"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "client_id",
+              "value": "41",
+              "type": "text",
+              "description": "Client user ID (user_type_id = 3)"
+            },
+            {
+              "key": "category_id",
+              "value": "2",
+              "type": "text",
+              "description": "Category ID"
+            },
+            {
+              "key": "phone",
+              "value": "0791234567",
+              "type": "text",
+              "description": "Client phone number"
+            },
+            {
+              "key": "address",
+              "value": "Amman, Jordan",
+              "type": "text",
+              "description": "Delivery address"
+            },
+            {
+              "key": "order_date",
+              "value": "2026-01-25",
+              "type": "text",
+              "description": "Order date (YYYY-MM-DD), defaults to today"
+            },
+            {
+              "key": "total",
+              "value": "150.50",
+              "type": "text",
+              "description": "Total order amount"
+            },
+            {
+              "key": "order_details",
+              "value": "[{\"product_id\":0,\"product_name_custom\":\"Custom Product Name\",\"price\":\"50.00\",\"note\":\"Special instructions\"},{\"product_id\":null,\"product_name_custom\":\"Custom Item\",\"price\":\"100.50\",\"note\":\"Another item\"}]",
+              "type": "text",
+              "description": "JSON array of order details"
+            },
+            {
+              "key": "attachment[0][0]",
+              "type": "file",
+              "description": "First attachment for first product (optional)",
+              "value": null,
+              "disabled": true
+            },
+            {
+              "key": "attachment[0][1]",
+              "type": "file",
+              "description": "Second attachment for first product (optional)",
+              "value": null,
+              "disabled": true
+            },
+            {
+              "key": "attachment[1][0]",
+              "type": "file",
+              "description": "First attachment for second product (optional)",
+              "value": null,
+              "disabled": true
+            },
+            {
+              "key": "latitude",
+              "value": "",
+              "type": "text",
+              "uuid": "e32af033-41a4-4c80-8368-b679451aa969"
+            },
+            {
+              "key": "longitude",
+              "value": "",
+              "type": "text",
+              "uuid": "94579005-f9f2-4c09-aeab-21cc1582321a"
+            },
+            {
+              "key": "period",
+              "value": "",
+              "type": "text",
+              "description": "Farm: period id (optional)",
+              "disabled": true
+            },
+            {
+              "key": "period_date",
+              "value": "",
+              "type": "text",
+              "description": "Farm: YYYY-MM-DD (optional)",
+              "disabled": true
+            },
+            {
+              "key": "client_name",
+              "value": "test",
+              "description": "always pass it",
+              "type": "text",
+              "uuid": "9fc4cfac-555f-4354-b1cc-407a6ee923b0"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/client_order_insert_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "client_order_insert_api.php"
+          ]
+        },
+        "description": "Creates a new client order and sends it as a message in the conversation. Supports multiple attachments per product."
+      },
+      "response": []
+    },
+    {
+      "name": "Client Order Approve",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "reply_id",
+              "value": "456",
+              "description": "ID of the conversation_reply containing the client_order",
+              "type": "text"
+            },
+            {
+              "key": "user_id",
+              "value": "1",
+              "description": "Admin/Employee user ID who is approving (user_type_id = 1 or 2)",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/client_order_approve_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "client_order_approve_api.php"
+          ]
+        },
+        "description": "Approves a client order. Only admins (user_type_id=1) or employees (user_type_id=2) can approve. Employees can only approve orders in their assigned category."
+      },
+      "response": []
+    },
+    {
+      "name": "Points Statistics",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "user_id",
+              "value": "1",
+              "description": "Admin user ID (user_type_id = 1 required)",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/points_statistics_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "points_statistics_api.php"
+          ]
+        },
+        "description": "Fetches points statistics (total, remaining, redeemed) for admin dashboard. Admin only."
+      },
+      "response": []
+    },
+    {
+      "name": "Create Direct Order",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "user_id",
+              "value": "1",
+              "type": "text",
+              "description": "ID of the admin/employee creating the order (required)"
+            },
+            {
+              "key": "category_id",
+              "value": "",
+              "type": "text",
+              "description": "(optional) category id for filtering products"
+            },
+            {
+              "key": "order_category_id",
+              "value": "2",
+              "type": "text",
+              "description": "(optional) category id to store in orders table (use parent category id for serial numbering)"
+            },
+            {
+              "key": "client_name",
+              "value": "John Doe",
+              "type": "text",
+              "description": "Client name (required)"
+            },
+            {
+              "key": "phone",
+              "value": "0123456789",
+              "type": "text",
+              "description": "Client phone (required)"
+            },
+            {
+              "key": "address",
+              "value": "123 Example St, City",
+              "type": "text",
+              "description": "Client address (required)"
+            },
+            {
+              "key": "note",
+              "value": "Please deliver before 6pm",
+              "type": "text",
+              "description": "Optional note"
+            },
+            {
+              "key": "order_date",
+              "value": "2026-01-27",
+              "type": "text",
+              "description": "Optional order date/time. If empty server uses current datetime"
+            },
+            {
+              "key": "total",
+              "value": "150.50",
+              "type": "text",
+              "description": "Order total (number)"
+            },
+            {
+              "key": "order_details",
+              "value": "[{\"product_id\": 0, \"price\": 100, \"note\": \"Color: red\"}, {\"product_name_custom\": \"Custom Balloon\", \"price\": 50, \"note\": \"Text: Happy Birthday\"}]",
+              "type": "text",
+              "description": "JSON string array of order details. For dropdown products use product_id, for text/custom products use product_name_custom. Example: [{\"product_id\":10,\"price\":100},{\"product_name_custom\":\"Custom\",\"price\":50}]"
+            },
+            {
+              "key": "attachment",
+              "type": "file",
+              "description": "Attach one or more files for the first order detail. You can add additional form-data entries with the same key (attachment) for multiple files or for multiple detail indices use attachment[0], attachment[1] etc. Postman will prompt to map files when sending.",
+              "src": "<select file on import or after import>"
+            },
+            {
+              "key": "latitude",
+              "value": "",
+              "type": "text",
+              "uuid": "a37fddf5-3a1e-4449-96ca-659c5521015d"
+            },
+            {
+              "key": "longitude",
+              "value": "",
+              "type": "text",
+              "uuid": "5ab07da8-c3f7-4fc0-91f5-c7f0691b6539"
+            },
+            {
+              "key": "period",
+              "value": "",
+              "type": "text",
+              "description": "Farm period id",
+              "disabled": true
+            },
+            {
+              "key": "period_date",
+              "value": "",
+              "type": "text",
+              "description": "Farm date format YYYY-MM-DD",
+              "disabled": true
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/orders_insert_direct_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "orders_insert_direct_api.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "User Types Fetch",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/user_types_fetch_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "user_types_fetch_api.php"
+          ]
+        },
+        "description": "Fetches all user types. Supports both GET and POST methods."
+      },
+      "response": []
+    },
+    {
+      "name": "User Type Update",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "current_user_id",
+              "value": "1",
+              "description": "Current admin user ID (must be admin)",
+              "type": "text"
+            },
+            {
+              "key": "user_id",
+              "value": "123",
+              "description": "Target user ID to update",
+              "type": "text"
+            },
+            {
+              "key": "user_type_id",
+              "value": "2",
+              "description": "New user type ID (cannot be 1 - admin)",
+              "type": "text"
+            },
+            {
+              "key": "job_id",
+              "value": "1",
+              "description": "1 for balloons\n2 for parties\n3 for farms\n4 for prints\n5 for baby\n6 for flowers",
+              "type": "text",
+              "uuid": "7429892a-f9d7-47d5-9434-4d3279a4d967"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/user_type_update_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "user_type_update_api.php"
+          ]
+        },
+        "description": "Updates a user's type. Only admins can change user types. Cannot change admin user type or set user type to admin."
+      },
+      "response": []
+    },
+    {
+      "name": "Farm periods / calendar",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "action",
+              "value": "periods",
+              "type": "text",
+              "description": "periods | calendar"
+            },
+            {
+              "key": "category_id",
+              "value": "3",
+              "type": "text",
+              "description": "Required for calendar; must be 3 (farms)"
+            },
+            {
+              "key": "year",
+              "value": "2026",
+              "type": "text"
+            },
+            {
+              "key": "month",
+              "value": "3",
+              "type": "text",
+              "description": "1-12"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/farm_periods_calendar_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "farm_periods_calendar_api.php"
+          ]
+        },
+        "description": "action=periods lists periods; action=calendar needs category_id=3, year, month. GET or POST."
+      },
+      "response": []
+    },
+    {
+      "name": "Periods fetch (GET)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/periods_fetch_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "periods_fetch_api.php"
+          ]
+        },
+        "description": "GET only; returns periods list."
+      },
+      "response": []
+    },
+    {
+      "name": "Order payment Visa (PayTabs)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "payment_method_id",
+              "value": "1",
+              "type": "text"
+            },
+            {
+              "key": "client_id",
+              "value": "41",
+              "type": "text"
+            },
+            {
+              "key": "amount",
+              "value": "10.00",
+              "type": "text"
+            },
+            {
+              "key": "order_data",
+              "value": "{\"user_id\":41,\"category_id\":2,\"phone\":\"079\",\"address\":\"\",\"note\":\"\",\"total\":10,\"order_details\":[],\"order_date\":\"2026-01-01\"}",
+              "type": "text",
+              "description": "JSON string"
+            },
+            {
+              "key": "paylib_token",
+              "value": "",
+              "type": "text",
+              "description": "Optional card token",
+              "disabled": true
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/order_payment_visa_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "order_payment_visa_api.php"
+          ]
+        },
+        "description": "Starts or completes card payment; gateway-specific behavior."
+      },
+      "response": []
+    },
+    {
+      "name": "Order payment Apple Pay",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"amount\": 10,\n  \"client_id\": 41,\n  \"order_data\": {\n    \"user_id\": 41,\n    \"category_id\": 2,\n    \"phone\": \"079\",\n    \"address\": \"\",\n    \"note\": \"\",\n    \"total\": 10,\n    \"order_details\": []\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/order_payment_applepay_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "order_payment_applepay_api.php"
+          ]
+        },
+        "description": "JSON body (php://input), not form-data."
+      },
+      "response": []
+    },
+    {
+      "name": "Order payment callback (PayTabs server)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "tranRef",
+              "value": "",
+              "type": "text",
+              "description": "Or transaction_id"
+            },
+            {
+              "key": "respStatus",
+              "value": "A",
+              "type": "text",
+              "description": "Or status"
+            },
+            {
+              "key": "respMessage",
+              "value": "",
+              "type": "text",
+              "description": "Or message"
+            },
+            {
+              "key": "amount",
+              "value": "",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/order_payment_callback_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "order_payment_callback_api.php"
+          ]
+        },
+        "description": "Server-to-server; requires session with pending_order_payment (real flows use gateway POST)."
+      },
+      "response": []
+    },
+    {
+      "name": "Order payment return (browser redirect)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/order_payment_return_api.php?tranRef=&respStatus=A&respMessage=",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "order_payment_return_api.php"
+          ],
+          "query": [
+            {
+              "key": "tranRef",
+              "value": ""
+            },
+            {
+              "key": "respStatus",
+              "value": "A"
+            },
+            {
+              "key": "respMessage",
+              "value": ""
+            }
+          ]
+        },
+        "description": "PayTabs redirects here; accepts GET or POST. Aliases: transaction_id, status, message."
+      },
+      "response": []
+    },
+    {
+      "name": "Order QR scan",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "qr_token",
+              "value": "",
+              "type": "text"
+            },
+            {
+              "key": "user_id",
+              "value": "1",
+              "type": "text",
+              "description": "Scanner user id"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/order_qr_scan_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "order_qr_scan_api.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Order status changes fetch",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "user_id",
+              "value": "1",
+              "type": "text"
+            },
+            {
+              "key": "user_type_id",
+              "value": "1",
+              "type": "text",
+              "description": "1 admin 2 employee 3 client"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/order_status_changes_fetch_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "order_status_changes_fetch_api.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Order status notifications fetch",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "user_id",
+              "value": "1",
+              "type": "text"
+            },
+            {
+              "key": "user_type_id",
+              "value": "2",
+              "type": "text",
+              "description": "Admin or employee only"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/order_status_notifications_fetch_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "order_status_notifications_fetch_api.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Conversation reply (legacy)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "client_id",
+              "value": "41",
+              "type": "text"
+            },
+            {
+              "key": "real_estate_id",
+              "value": "1",
+              "type": "text",
+              "description": "Required"
+            },
+            {
+              "key": "message",
+              "value": "Hello",
+              "type": "text"
+            },
+            {
+              "key": "reservation_id",
+              "value": "",
+              "type": "text",
+              "disabled": true
+            },
+            {
+              "key": "created_by",
+              "value": "system",
+              "type": "text"
+            },
+            {
+              "key": "conversation_type",
+              "value": "",
+              "type": "text",
+              "disabled": true
+            },
+            {
+              "key": "category_id",
+              "value": "",
+              "type": "text",
+              "disabled": true
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/conversation_reply_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "conversation_reply_api.php"
+          ]
+        },
+        "description": "Legacy real_estate conversation reply; client_id, real_estate_id, message required."
+      },
+      "response": []
+    },
+    {
+      "name": "Statuses fetch",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/statuses_fetch_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "statuses_fetch_api.php"
+          ]
+        },
+        "description": "POST with empty body OK."
+      },
+      "response": []
+    },
+    {
+      "name": "Users check active",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "user_id",
+              "value": "1",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/users_check_active_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "users_check_active_api.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Users insert (employee)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "name",
+              "value": "New User",
+              "type": "text"
+            },
+            {
+              "key": "phone",
+              "value": "0790000000",
+              "type": "text"
+            },
+            {
+              "key": "password",
+              "value": "secret",
+              "type": "text"
+            },
+            {
+              "key": "job_id",
+              "value": "1",
+              "type": "text"
+            },
+            {
+              "key": "mobile_token",
+              "value": "",
+              "type": "text",
+              "disabled": true
+            },
+            {
+              "key": "image",
+              "type": "file",
+              "value": null,
+              "disabled": true
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/users_insert_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "users_insert_api.php"
+          ]
+        },
+        "description": "Creates category user (user_type_id=2); session created_by optional."
+      },
+      "response": []
+    },
+    {
+      "name": "Users delete",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "user_id",
+              "value": "0",
+              "type": "text",
+              "description": "Or omit and use phone"
+            },
+            {
+              "key": "phone",
+              "value": "",
+              "type": "text",
+              "disabled": true
+            },
+            {
+              "key": "password",
+              "value": "",
+              "type": "text",
+              "description": "Required"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/users_delete_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "users_delete_api.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Users fetch",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "user_id",
+              "value": "",
+              "type": "text",
+              "disabled": true
+            },
+            {
+              "key": "job_id",
+              "value": "",
+              "type": "text",
+              "disabled": true
+            },
+            {
+              "key": "user_type_ids",
+              "value": "",
+              "type": "text",
+              "description": "Optional filter",
+              "disabled": true
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/users_fetch_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "users_fetch_api.php"
+          ]
+        },
+        "description": "All filter fields optional."
+      },
+      "response": []
+    },
+    {
+      "name": "Customer complaints update",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "id",
+              "value": "1",
+              "type": "text"
+            },
+            {
+              "key": "complaint_text",
+              "value": "Updated text",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/customer_complaints_update_api.php",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "customer_complaints_update_api.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Debug trace",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/debug_trace.php?clear=1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "debug_trace.php"
+          ],
+          "query": [
+            {
+              "key": "clear",
+              "value": "1"
+            }
+          ]
+        },
+        "description": "Optional clear=1 to reset debug log."
+      },
+      "response": []
+    },
+    {
+      "name": "Run reset party quantities test",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/run_reset_party_quantities_test.php?key=my_local_test_key_123",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "run_reset_party_quantities_test.php"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "my_local_test_key_123"
+            }
+          ]
+        },
+        "description": "Local-only endpoint. Requires localhost IP and valid key."
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://arevents.mrballoon-jo.com"
+    }
+  ]
+}

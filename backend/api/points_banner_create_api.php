@@ -1,0 +1,122 @@
+<?php
+header('Content-Type: application/json');
+include "../includes/functions.php";
+global $conn_pdo;
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    http_response_code(405);
+    echo json_encode(['status' => 'error', 'message' => 'طلب غير مدعوم. يرجى تحديث التطبيق والمحاولة مرة أخرى.']);
+    exit;
+}
+
+// Check if user is admin (user_type_id = 1)
+$user_id = isset($_POST['user_id']) ? intval($_POST['user_id']) : 0;
+if ($user_id <= 0) {
+    http_response_code(401);
+    echo json_encode(['status' => 'error', 'message' => 'يجب تسجيل الدخول أولاً.']);
+    exit;
+}
+
+// Verify user is admin
+$user_check = $conn_pdo->prepare("SELECT user_type_id FROM users WHERE id = :user_id");
+$user_check->execute([':user_id' => $user_id]);
+$user_data = $user_check->fetch(PDO::FETCH_ASSOC);
+
+if (!$user_data || intval($user_data['user_type_id']) !== 1) {
+    http_response_code(403);
+    echo json_encode(['status' => 'error', 'message' => 'ليس لديك صلاحية لتنفيذ هذا الإجراء.']);
+    exit;
+}
+
+// Check if record already exists (only one record allowed)
+$check_existing = $conn_pdo->prepare("SELECT id FROM points_banner LIMIT 1");
+$check_existing->execute();
+$existing = $check_existing->fetch(PDO::FETCH_ASSOC);
+
+if ($existing) {
+    http_response_code(400);
+    echo json_encode(['status' => 'error', 'message' => 'بانر النقاط موجود مسبقاً.']);
+    exit;
+}
+
+// Initialize variables
+$image = null;
+$video = null;
+$is_active = isset($_POST['is_active']) ? intval($_POST['is_active']) : 1;
+
+// Handle image upload
+if (isset($_FILES['image']) && !empty($_FILES['image']['name'])) {
+    $file_tmp = $_FILES["image"]["tmp_name"];
+    
+    $image_info = getimagesize($file_tmp);
+    if ($image_info !== false) {
+        $mime = $image_info['mime'] ?? '';
+        $width = $image_info[0] ?? 0;
+        $height = $image_info[1] ?? 0;
+        $file_size = filesize($file_tmp);
+        
+        // Determine file extension based on MIME type
+        $extension = 'jpg';
+        if ($mime === 'image/gif') {
+            $extension = 'gif';
+        } elseif ($mime === 'image/png') {
+            $extension = 'png';
+        }
+        
+        $unique_name = time() . "_points_banner_" . uniqid() . "." . $extension;
+        $target_file = "../uploads/" . $unique_name;
+
+        if ($width >= 50 && $height >= 50) {
+            // For GIF files, don't compress - just move the file
+            if ($mime === 'image/gif') {
+                move_uploaded_file($file_tmp, $target_file);
+            } elseif ($file_size < 102400) {
+                move_uploaded_file($file_tmp, $target_file);
+            } else {
+                resize_and_compress($file_tmp, $target_file, $mime, 1200, 80);
+            }
+            $image = $unique_name;
+        }
+    }
+}
+
+// Handle video upload
+if (isset($_FILES['video']) && !empty($_FILES['video']['name'])) {
+    $video_tmp = $_FILES["video"]["tmp_name"];
+    $video_ext = pathinfo($_FILES["video"]["name"], PATHINFO_EXTENSION);
+    $video_name = time() . "_points_banner_video_" . uniqid() . "." . $video_ext;
+    $target_video = "../uploads/" . $video_name;
+
+    if (move_uploaded_file($video_tmp, $target_video)) {
+        $video = $video_name;
+    }
+}
+
+try {
+    $sql = "INSERT INTO points_banner (image, video, is_active, created_at) 
+            VALUES (:image, :video, :is_active, NOW())";
+    $stmt = $conn_pdo->prepare($sql);
+    $stmt->execute([
+        ':image' => $image,
+        ':video' => $video,
+        ':is_active' => $is_active
+    ]);
+
+    $media_id = $conn_pdo->lastInsertId();
+
+    echo json_encode([
+        'status' => 'success',
+        'message' => 'تم إنشاء بانر النقاط بنجاح.',
+        'data' => [
+            'id' => $media_id,
+            'image' => $image,
+            'video' => $video,
+            'is_active' => $is_active
+        ]
+    ]);
+} catch (PDOException $e) {
+    error_log("Points Banner Create حدث خطأ غير متوقع. " . $e->getMessage());
+    http_response_code(500);
+    echo json_encode(['status' => 'error', 'message' => 'حدث خطأ غير متوقع. يرجى المحاولة لاحقاً.']);
+}
+
