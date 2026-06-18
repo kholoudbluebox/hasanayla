@@ -32,7 +32,7 @@ $return_url = isset($_GET['return_url']) ? $_GET['return_url'] : '';
         }
         .single-input-item input:focus {
             outline: none;
-            border-color: #7da04c;
+            border-color: #ffffff;
         }
         .single-input-item input.is-invalid {
             border-color: #dc3545;
@@ -72,7 +72,7 @@ $return_url = isset($_GET['return_url']) ? $_GET['return_url'] : '';
         }
         /* Forgot Password Link Styling */
         .forget-pwd {
-            color: #7da04c !important;
+            color: #ffffff !important;
             text-decoration: none !important;
             cursor: pointer !important;
             font-size: 14px;
@@ -145,7 +145,7 @@ $return_url = isset($_GET['return_url']) ? $_GET['return_url'] : '';
         }
         
         .password-toggle:hover {
-            color: #7da04c !important;
+            color: #ffffff !important;
         }
         
         /* RTL support for password toggle */
@@ -220,7 +220,7 @@ $return_url = isset($_GET['return_url']) ? $_GET['return_url'] : '';
           </button>
           <div class="modal-body" style="padding: 40px 30px;">
             <div style="text-align: center; margin-bottom: 25px;">
-              <i class="fa fa-key" style="font-size: 48px; color: #7da04c; margin-bottom: 15px;"></i>
+              <i class="fa fa-key" style="font-size: 48px; color: #ffffff; margin-bottom: 15px;"></i>
               <h4 style="margin-bottom: 10px; font-weight: 600;" data-translate="forgot_password"><?php echo t('forgot_password'); ?></h4>
               <p style="color: #666; font-size: 14px;" data-translate="login_desc"><?php echo t('login_desc'); ?></p>
             </div>
@@ -256,13 +256,13 @@ $return_url = isset($_GET['return_url']) ? $_GET['return_url'] : '';
           </button>
           <div class="modal-body" style="padding: 40px 30px;">
             <div style="text-align: center; margin-bottom: 25px;">
-              <i class="fa fa-mobile" style="font-size: 48px; color: #7da04c; margin-bottom: 15px;"></i>
+              <i class="fa fa-mobile" style="font-size: 48px; color: #ffffff; margin-bottom: 15px;"></i>
               <h4 style="margin-bottom: 10px; font-weight: 600;" data-translate="verify_otp"><?php echo t('verify_otp', 'Enter Verification Code'); ?></h4>
               <p style="color: #666; font-size: 14px;" data-translate="otp_sent"><?php echo t('otp_sent', 'We sent a 6-digit code to your phone'); ?></p>
               <!-- OTP Display for Testing -->
-              <!-- <div id="otpDisplayForTesting" style="display: none; margin-top: 15px; padding: 10px; background: #f0f0f0; border-radius: 5px; border: 2px dashed #7da04c;">
+              <!-- <div id="otpDisplayForTesting" style="display: none; margin-top: 15px; padding: 10px; background: #f0f0f0; border-radius: 5px; border: 2px dashed #ffffff;">
                 <p style="margin: 0; font-size: 12px; color: #666; margin-bottom: 5px;">TEST MODE - OTP Code:</p>
-                <p style="margin: 0; font-size: 20px; font-weight: bold; color: #7da04c; letter-spacing: 3px;" id="otpCodeDisplay"></p>
+                <p style="margin: 0; font-size: 20px; font-weight: bold; color: #ffffff; letter-spacing: 3px;" id="otpCodeDisplay"></p>
               </div> -->
             </div>
             <form id="forgotPasswordForm2">
@@ -297,7 +297,7 @@ $return_url = isset($_GET['return_url']) ? $_GET['return_url'] : '';
           </button>
           <div class="modal-body" style="padding: 40px 30px;">
             <div style="text-align: center; margin-bottom: 25px;">
-              <i class="fa fa-lock" style="font-size: 48px; color: #7da04c; margin-bottom: 15px;"></i>
+              <i class="fa fa-lock" style="font-size: 48px; color: #ffffff; margin-bottom: 15px;"></i>
               <h4 style="margin-bottom: 10px; font-weight: 600;" data-translate="create_new_password"><?php echo t('create_new_password', 'Create New Password'); ?></h4>
               <p style="color: #666; font-size: 14px;" data-translate="enter_new_password"><?php echo t('enter_new_password', 'Enter your new password'); ?></p>
             </div>

@@ -10,7 +10,7 @@
   <head>
     <meta charset="utf-8" />
     <meta http-equiv="x-ua-compatible" content="ie=edge" />
-    <title>AREvents</title>
+    <title>Ayla Sooq</title>
     <meta name="robots" content="noindex, follow" />
     <meta name="description" content="" />
     <meta
@@ -451,9 +451,9 @@
     }
     
     .points-badge-link:hover {
-        background: #7da04c !important;
+        background: #ffffff !important;
         color: #fff !important;
-        border-color: #7da04c !important;
+        border-color: #ffffff !important;
         transform: translateY(-1px);
         box-shadow: 0 3px 8px rgba(125, 160, 76, 0.3) !important;
     }
@@ -765,6 +765,102 @@
             margin-left: 4px !important;
         }
     }
+    /* =========================
+   RTL Mini Cart
+========================= */
+
+html[dir="rtl"] .minicart-wrap{
+    direction: rtl;
+}
+
+html[dir="rtl"] .cart-item-wrapper{
+    right: auto !important;
+    left: 0 !important;
+    text-align: right;
+    direction: rtl;
+}
+
+html[dir="rtl"] #miniCartItems{
+    text-align: right;
+}
+
+/* المنتج داخل السلة */
+
+html[dir="rtl"] .single-cart-item{
+    direction: rtl;
+}
+
+html[dir="rtl"] .single-cart-item .cart-text{
+    text-align: right;
+}
+
+/* صورة المنتج */
+
+html[dir="rtl"] .cart-image{
+    margin-left: 15px;
+    margin-right: 0;
+}
+
+/* زر الحذف */
+
+html[dir="rtl"] .cart-item-remove{
+    left: 10px;
+    right: auto;
+}
+
+/* الإجمالي */
+
+html[dir="rtl"] .cart-price-total{
+    direction: rtl;
+    text-align: right;
+}
+
+html[dir="rtl"] .cart-price-total h5:first-child{
+    margin-right: 0;
+}
+
+html[dir="rtl"] .cart-price-total h5:last-child{
+    margin-left: 0;
+}
+
+/* الأزرار */
+
+html[dir="rtl"] .cart-links{
+    direction: rtl;
+    gap: 10px;
+}
+
+html[dir="rtl"] .cart-links a{
+    text-align: center;
+}
+
+/* رقم السلة */
+
+html[dir="rtl"] .cart-item_count{
+    right: auto !important;
+    left: -8px !important;
+}
+
+/* للموبايل */
+
+@media (max-width:767px){
+
+    html[dir="rtl"] .cart-item-wrapper{
+        width: 320px;
+        max-width: calc(100vw - 20px);
+        left: 0 !important;
+        right: auto !important;
+    }
+
+    html[dir="rtl"] .cart-links{
+        flex-direction: column;
+    }
+
+    html[dir="rtl"] .cart-links a{
+        width: 100%;
+        margin-bottom: 8px;
+    }
+}
     </style>
   </head>
   <body>
@@ -831,11 +927,13 @@
                       <span class="menu-text" data-translate="weekly_offer"><?php echo t('weekly_offer'); ?></span>
                     </a>
                   </li>
-                  <li id="chatHeaderMenuItem">
+<!--
+                 <li id="chatHeaderMenuItem">
                     <a href="chat.php">
                       <span class="menu-text" data-translate="chat"><?php echo t('chat'); ?></span>
                     </a>
                   </li>
+                  -->
                   <li id="pointsHeaderMenuItem" style="display: none;">
                     <a href="#" id="pointsHeaderLink">
                       <span class="menu-text"><?php echo getCurrentLang() === 'ar' ? 'النقاط' : 'Points'; ?></span>
@@ -875,13 +973,52 @@
                 <ul class="nav">
                   <!-- Points Badge (only for logged-in users) -->
                   <li id="pointsBadgeContainer" style="display: none; margin-right: 15px;">
-                    <a href="#" id="pointsBadgeLink" class="points-badge-link" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 25px; background: #fff; color: #7da04c; font-weight: 600; font-size: 13px; text-decoration: none; transition: all 0.3s ease; border: 2px solid #7da04c; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                    <a href="#" id="pointsBadgeLink" class="points-badge-link" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 25px; background: #fff; color: #ffffff; font-weight: 600; font-size: 13px; text-decoration: none; transition: all 0.3s ease; border: 2px solid #ffffff; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
                       <i class="fa fa-star" style="color: #ffd700; font-size: 14px;"></i>
                       <span id="pointsBadgeText" style="line-height: 1;">0</span>
                       <span style="font-size: 11px; opacity: 0.8;">AREPoints</span>
                     </a>
                   </li>
-                  
+<li class="minicart-wrap">
+
+    <a href="#" class="minicart-btn toolbar-btn">
+        <i class="fa fa-shopping-cart"></i>
+        <span class="cart-item_count" id="cartCount">0</span>
+    </a>
+
+    <div class="cart-item-wrapper dropdown-sidemenu dropdown-hover-2">
+
+        <div id="miniCartItems">
+
+            <div class="text-center p-3">
+                <?php echo t('cart empty'); ?>
+            </div>
+
+        </div>
+
+        <div class="cart-price-total d-flex justify-content-between">
+            <h5><?php echo t('total'); ?> :</h5>
+            <h5 id="miniCartTotal">$0.00</h5>
+        </div>
+
+        <div class="cart-links d-flex justify-content-between">
+
+            <a class="btn product-cart button-icon flosun-button dark-btn"
+               href="cart.php">
+                <?php echo t('view cart'); ?>
+            </a>
+
+            <a class="btn flosun-button secondary-btn rounded-0"
+               href="checkout.php">
+                <?php echo t('checkout'); ?>
+            </a>
+
+        </div>
+
+    </div>
+
+</li>
+
                    <li id="userMenuContainer">
                     <a href="#" id="userMenuLink" style="display: flex; align-items: center; gap: 5px;">
                       <span class="menu-text"><i class="fa fa-user"></i></span>
@@ -897,12 +1034,12 @@
                         </a>
                       </li>
                       <li id="editAccountMenuItem" style="display: none;"><a href="edit-account.php" data-translate="edit_account"><?php echo t('edit_account'); ?></a></li>
-                      <li id="pointsBannerMenuItem" style="display: none;"><a href="points-banner.php" data-translate="points_banner"><?php echo t('points_banner'); ?></a></li>
+                     <!-- <li id="pointsBannerMenuItem" style="display: none;"><a href="points-banner.php" data-translate="points_banner"><?php echo t('points_banner'); ?></a></li> -->
                       <li id="welcomeImageMenuItem" style="display: none;"><a href="welcome-message.php" data-translate="welcome_message_page"><?php echo t('welcome_message_page') ?: 'Welcome Message'; ?></a></li>
                       <li id="usersManagementMenuItem" style="display: none;"><a href="users.php" data-translate="users_management"><?php echo t('users_management'); ?></a></li>
-                      <li id="driverPointsSettingsMenuItem" style="display: none;"><a href="driver-points-settings.php"><?php $dpsLabel = t('driver_points_settings'); echo ($dpsLabel && $dpsLabel !== 'driver_points_settings') ? $dpsLabel : (getCurrentLang() === 'ar' ? 'اعداد نقاط السائقين' : 'Driver Points Settings'); ?></a></li>
+                     <!-- <li id="driverPointsSettingsMenuItem" style="display: none;"><a href="driver-points-settings.php"><?php $dpsLabel = t('driver_points_settings'); echo ($dpsLabel && $dpsLabel !== 'driver_points_settings') ? $dpsLabel : (getCurrentLang() === 'ar' ? 'اعداد نقاط السائقين' : 'Driver Points Settings'); ?></a></li>
                       <li id="pointsStatisticsMenuItem" style="display: none;"><a href="points-statistics.php" data-translate="points_statistics"><?php echo t('points_statistics') ?: 'Points Statistics'; ?></a></li>
-                      <li id="customerComplaintsMenuItem" style="display: none;"><a href="customer-complaints.php" data-translate="customer_complaints"><?php echo t('customer_complaints') ?: 'Customer Complaints'; ?></a></li>
+                      <li id="customerComplaintsMenuItem" style="display: none;"><a href="customer-complaints.php" data-translate="customer_complaints"><?php echo t('customer_complaints') ?: 'Customer Complaints'; ?></a></li> -->
                       <li id="categoriesManagementMenuItem" style="display: none;"><a href="categories-management.php" data-translate="categories_management"><?php echo t('categories_management') ?: 'Categories Management'; ?></a></li>
                       <!-- <li id="myOrdersMenuItem" style="display: none;"><a href="my-orders.php" data-translate="my_orders"><?php echo t('my_orders'); ?></a></li> -->
                       <li id="wishlistMenuItem" style="display: none;"><a href="wishlist.php" data-translate="wishlist"><?php echo t('wishlist'); ?></a></li>
@@ -1261,7 +1398,7 @@
               <div id="pointsModalContent">
                 <div style="margin-bottom: 20px;">
                   <p style="color: #666; margin-bottom: 8px; font-size: 14px;">إجمالي النقاط</p>
-                  <h3 style="font-size: 32px; font-weight: 700; color: #7da04c; margin: 0;" id="pointsModalTotal">0 AREPoints</h3>
+                  <h3 style="font-size: 32px; font-weight: 700; color: #ffffff; margin: 0;" id="pointsModalTotal">0 AREPoints</h3>
                 </div>
                 
                 <div style="margin-bottom: 20px; padding: 15px; background: #f8f9fa; border-radius: 8px;">
@@ -1269,9 +1406,9 @@
                   <h4 style="font-size: 24px; font-weight: 600; color: #333; margin: 0;" id="pointsModalWithdrawable">0 AREPoints</h4>
                 </div>
                 
-                <div style="margin-bottom: 25px; padding: 15px; background: #e8f5e9; border-radius: 8px; border: 2px solid #7da04c;">
+                <div style="margin-bottom: 25px; padding: 15px; background: #e8f5e9; border-radius: 8px; border: 2px solid #ffffff;">
                   <p style="color: #666; margin-bottom: 8px; font-size: 14px;">القيمة النقدية القابلة للسحب</p>
-                  <h4 style="font-size: 24px; font-weight: 600; color: #7da04c; margin: 0;" id="pointsModalCash">0 JOD</h4>
+                  <h4 style="font-size: 24px; font-weight: 600; color: #ffffff; margin: 0;" id="pointsModalCash">0 JOD</h4>
                 </div>
                 
                 <div style="margin-bottom: 20px;">
@@ -1288,7 +1425,7 @@
 
             <div id="pointsModalDriverBlock" style="display: none;">
               <div style="margin-bottom: 18px;">
-                <div style="width: 56px; height: 56px; margin: 0 auto 12px; background: #7da04c; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                <div style="width: 56px; height: 56px; margin: 0 auto 12px; background: #ffffff; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                   <i class="fa fa-star" style="font-size: 26px; color: #fff;"></i>
                 </div>
                 <h4 id="driverPointsModalHeading" style="margin: 0 0 6px; font-weight: 600; color: #333;">AREPoints</h4>
@@ -1303,9 +1440,9 @@
                   <p style="color: #666; margin-bottom: 6px; font-size: 14px;">النقاط القابلة للسحب</p>
                   <h4 id="driverPointsModalWithdrawable" style="font-size: 22px; font-weight: 600; color: #333; margin: 0;">0 AREPoints</h4>
                 </div>
-                <div style="margin-bottom: 12px; padding: 14px; background: #e8f5e9; border-radius: 8px; border: 2px solid #7da04c;">
+                <div style="margin-bottom: 12px; padding: 14px; background: #e8f5e9; border-radius: 8px; border: 2px solid #ffffff;">
                   <p style="color: #666; margin-bottom: 6px; font-size: 14px;">القيمة النقدية القابلة للسحب</p>
-                  <h4 id="driverPointsModalWithdrawCash" style="font-size: 22px; font-weight: 600; color: #7da04c; margin: 0;">0.00 JOD</h4>
+                  <h4 id="driverPointsModalWithdrawCash" style="font-size: 22px; font-weight: 600; color: #ffffff; margin: 0;">0.00 JOD</h4>
                 </div>
                 <p style="color: #999; font-size: 12px; margin: 0 0 10px;">100 AREPoints = 5 JOD — الحد الأدنى لطلب الاسترداد: 100 AREPoints</p>
                 <button type="button" class="btn flosun-button secondary-btn theme-color rounded-0" id="driverSendRedemptionBtn" style="width: 100%; font-weight: 600;" disabled>
@@ -1351,7 +1488,7 @@
           </button>
           <div class="modal-body" style="text-align: center; padding: 40px 30px;">
             <div style="margin-bottom: 20px;">
-              <i class="fa fa-sign-out" style="font-size: 48px; color: #7da04c; margin-bottom: 15px;"></i>
+              <i class="fa fa-sign-out" style="font-size: 48px; color: #ffffff; margin-bottom: 15px;"></i>
             </div>
             <h4 style="margin-bottom: 15px; font-weight: 600;" data-translate="confirm_logout"><?php echo t('confirm_logout'); ?></h4>
             <p style="margin-bottom: 30px; color: #666;" data-translate="logout_message"><?php echo t('logout_message'); ?></p>
@@ -2449,7 +2586,7 @@
                 var balEl = document.getElementById('driverPointsModalTotalBalance');
                 if (balEl) {
                     balEl.textContent = total + ' AREPoints';
-                    balEl.style.color = total < 0 ? '#c82333' : (total > 0 ? '#7da04c' : '#333');
+                    balEl.style.color = total < 0 ? '#c82333' : (total > 0 ? '#ffffff' : '#333');
                 }
 
                 var head = document.getElementById('driverPointsModalHeading');
@@ -3000,3 +3137,117 @@
         }
     })();
     </script>
+    <script>
+
+function loadMiniCart() {
+
+    let cart =
+    JSON.parse(localStorage.getItem('cart') || '[]');
+
+    let count = 0;
+    let total = 0;
+    let html = '';
+
+    if (cart.length === 0) {
+
+        document.getElementById('cartCount').innerHTML = 0;
+
+        document.getElementById('miniCartTotal').innerHTML =
+            '$0.00';
+
+        document.getElementById('miniCartItems').innerHTML =
+        `
+        <div class="text-center p-3">
+            Cart Empty
+        </div>
+        `;
+
+        return;
+    }
+
+    cart.forEach((item,index)=>{
+
+        let qty =
+        parseInt(item.qty);
+
+        let price =
+        parseFloat(item.price);
+
+        count += qty;
+
+        total += (price * qty);
+
+        html += `
+        <div class="single-cart-item">
+
+            <div class="cart-img">
+                <a href="cart.php">
+                    <img src="${item.image}" alt="">
+                </a>
+            </div>
+
+            <div class="cart-text">
+
+                <h5 class="title">
+                    <a href="cart.php">
+                        ${item.name}
+                    </a>
+                </h5>
+
+                <div class="cart-text-btn">
+
+                    <div class="cart-qty">
+                        <span>${qty}×</span>
+                        <span class="cart-price">
+                            $${price.toFixed(2)}
+                        </span>
+                    </div>
+
+                    <button type="button"
+                            onclick="removeMiniCartItem(${index})">
+                        <i class="ion-trash-b"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+        `;
+    });
+
+    document.getElementById('miniCartItems').innerHTML =
+    html;
+
+    document.getElementById('cartCount').innerHTML =
+    count;
+
+    document.getElementById('miniCartTotal').innerHTML =
+    '$' + total.toFixed(2);
+}
+
+function removeMiniCartItem(index){
+
+    let cart =
+    JSON.parse(localStorage.getItem('cart') || '[]');
+
+    cart.splice(index,1);
+
+    localStorage.setItem(
+        'cart',
+        JSON.stringify(cart)
+    );
+
+    loadMiniCart();
+
+    if(typeof loadCart === 'function'){
+        loadCart();
+    }
+}
+
+window.addEventListener(
+    'load',
+    loadMiniCart
+);
+
+</script>

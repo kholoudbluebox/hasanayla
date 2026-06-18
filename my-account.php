@@ -28,7 +28,7 @@ include 'header.php';
                     <div class="myaccount-page-wrapper">
                         <!-- My Account Tab Menu Start -->
                         <div class="row">
-                            <div class="col-lg-2 col-md-4 col-custom">
+                            <div class="col-lg-2 col-md-4 col-custom category-tabs-column" id="categoryTabsColumn">
                                 <div class="myaccount-tab-menu nav" role="tablist" id="categoryTabs">
                                     <!-- Tabs will be dynamically generated here -->
                                     <div class="loading-spinner" style="text-align: center; padding: 20px;">
@@ -40,7 +40,7 @@ include 'header.php';
                             <!-- My Account Tab Menu End -->
 
                             <!-- My Account Tab Content Start -->
-                            <div class="col-lg-10 col-md-8 col-custom">
+                            <div class="col-lg-10 col-md-8 col-custom myaccount-content-column" id="myaccountContentColumn">
                                 <div class="tab-content" id="myaccountContent">
                                     <!-- Tab contents will be dynamically generated here -->
                                     <div class="myaccount-content" id="initialLoadingContent">
@@ -332,6 +332,16 @@ include 'header.php';
     .my-account-wrapper {
         min-height: 60vh;
         padding-bottom: 80px;
+    }
+
+    /* Category sidebar hidden — tabs still load in DOM for filtering logic */
+    .category-tabs-column {
+        display: none !important;
+    }
+
+    .myaccount-content-column {
+        flex: 0 0 100%;
+        max-width: 100%;
     }
     
     .myaccount-tab-menu {
@@ -1676,8 +1686,8 @@ include 'header.php';
         var isArabic = (lang === 'ar') || (document.documentElement.getAttribute('dir') === 'rtl');
         var statusId = parseInt(orderOrRow && orderOrRow.status_id, 10);
         if (statusId === 8) return isArabic ? 'تم الحجز' : 'Booked';
-        if (statusId === 9) return isArabic ? 'جاري التوصيل داخلي' : 'In Delivery Internal';
-        if (statusId === 10) return isArabic ? 'جاري التوصيل خارجي' : 'In Delivery External';
+        if (statusId === 9) return isArabic ? 'جاري التوصيل ' : 'In Delivery Internal';
+        if (statusId === 10) return isArabic ? 'جاري التوصيل ' : 'In Delivery External';
         if (statusId === 3) return isArabic ? 'جاري التوصيل' : 'In Delivery';
         if (statusId === 4) return isArabic ? 'تم الاستلام' : 'Delivered';
         if (statusId === 5) return isArabic ? 'ملغي' : 'Cancelled';
@@ -2512,23 +2522,7 @@ include 'header.php';
             'color': '#666',
             'font-weight': '500'
         }));
-        var $accountantSelect = $('<select>').addClass('filter-select').attr({
-            'data-filter': 'is_scanned',
-            'data-category-id': categoryId
-        }).css({
-            'width': '100%',
-            'padding': '8px',
-            'border': '1px solid #e0e0e0',
-            'border-radius': '6px',
-            'font-size': '14px'
-        });
-        $accountantSelect.append($('<option>').val('').text(getTranslation('all') || (getCurrentLang() === 'ar' ? 'الكل' : 'All')));
-        $accountantSelect.append($('<option>').val('1').text(getCurrentLang() === 'ar' ? 'محاسب' : 'Accountant'));
-        $accountantSelect.append($('<option>').val('0').text(getCurrentLang() === 'ar' ? 'غير محاسب' : 'Not Accountant'));
-        $accountantCol.append($accountantSelect);
-        $row2.append($accountantCol);
-        
-        $filtersBody.append($row2);
+       
         
         // Row 3: Client Name, Phone Number, Driver Name, Car Type
         var $row3 = $('<div>').addClass('row').css({'margin': '0 -10px', 'margin-bottom': '12px'});
@@ -2585,97 +2579,11 @@ include 'header.php';
         }));
         $row3.append($phoneCol);
 
-        // Driver Name (dropdown)
-        var $driverNameCol = $('<div>').addClass('col-md-3 col-sm-6').css('padding', '0 10px');
-        var driverLabel = getTranslation('driver');
-        if (!driverLabel || driverLabel === 'driver' || driverLabel === 'Driver') {
-            driverLabel = isArabicUi ? 'السائق' : 'Driver';
-        }
-        $driverNameCol.append($('<label>').text(driverLabel).css({
-            'display': 'block',
-            'margin-bottom': '6px',
-            'font-size': '13px',
-            'color': '#666',
-            'font-weight': '500'
-        }));
-        var $driverSelect = $('<select>').addClass('filter-select').attr({
-            'data-filter': 'driver_id',
-            'data-category-id': categoryId
-        }).css({
-            'width': '100%',
-            'padding': '8px',
-            'border': '1px solid #e0e0e0',
-            'border-radius': '6px',
-            'font-size': '14px'
-        });
-        $driverSelect.append($('<option>').val('').text(getTranslation('all') || (isArabicUi ? 'الكل' : 'All')));
-        $driverNameCol.append($driverSelect);
-        $row3.append($driverNameCol);
-
-        // Car Type
-        var $carTypeCol = $('<div>').addClass('col-md-3 col-sm-6').css('padding', '0 10px');
-        var carTypeLabel = getTranslation('car_type');
-        if (!carTypeLabel || carTypeLabel === 'car_type' || (isArabicUi && carTypeLabel === 'Car Type')) {
-            carTypeLabel = isArabicUi ? 'نوع السيارة' : 'Car Type';
-        }
-        $carTypeCol.append($('<label>').text(carTypeLabel).css({
-            'display': 'block',
-            'margin-bottom': '6px',
-            'font-size': '13px',
-            'color': '#666',
-            'font-weight': '500'
-        }));
-        $carTypeCol.append($('<input>').attr({
-            'type': 'text',
-            'class': 'filter-input',
-            'data-filter': 'driver_car_type',
-            'data-category-id': categoryId,
-            'placeholder': carTypeLabel,
-            'autocomplete': 'off',
-            'autocorrect': 'off'
-        }).css({
-            'width': '100%',
-            'padding': '8px',
-            'border': '1px solid #e0e0e0',
-            'border-radius': '6px',
-            'font-size': '14px'
-        }));
-        $row3.append($carTypeCol);
-        
-        $filtersBody.append($row3);
         
         // Row 4: Car Number, Filter Buttons
         var $row4 = $('<div>').addClass('row').css({'margin': '0 -10px', 'margin-bottom': '12px'});
         
-        // Car Number
-        var $carNumberCol = $('<div>').addClass('col-md-3 col-sm-6').css('padding', '0 10px');
-        var carNumberLabel = getTranslation('car_number');
-        if (!carNumberLabel || carNumberLabel === 'car_number' || (isArabicUi && carNumberLabel === 'Car Number')) {
-            carNumberLabel = isArabicUi ? 'رقم السيارة' : 'Car Number';
-        }
-        $carNumberCol.append($('<label>').text(carNumberLabel).css({
-            'display': 'block',
-            'margin-bottom': '6px',
-            'font-size': '13px',
-            'color': '#666',
-            'font-weight': '500'
-        }));
-        $carNumberCol.append($('<input>').attr({
-            'type': 'text',
-            'class': 'filter-input',
-            'data-filter': 'driver_car_number',
-            'data-category-id': categoryId,
-            'placeholder': carNumberLabel,
-            'autocomplete': 'off',
-            'autocorrect': 'off'
-        }).css({
-            'width': '100%',
-            'padding': '8px',
-            'border': '1px solid #e0e0e0',
-            'border-radius': '6px',
-            'font-size': '14px'
-        }));
-        $row4.append($carNumberCol);
+
         
         // Filter Buttons
         var $buttonsCol = $('<div>').addClass('col-md-9 col-sm-12').css({
@@ -3127,17 +3035,10 @@ include 'header.php';
                         return names.length ? names.join(', ') : '-';
                     }
                 },
-                {
-                    'data': 'status_name',
-                    'title': getTranslation('order_status'),
-                    'orderable': true,
-                    'searchable': true,
-                    'render': function(data, type, row) {
-                        return getLocalizedOrderStatusName(row);
-                    }
-                },
+
                 {
                     'data': 'driver_name',
+                    'visible': false,
                     'title': (function() {
                         var isArabic = (getCurrentLang() === 'ar') || (document.documentElement.getAttribute('dir') === 'rtl');
                         var lbl = getTranslation('driver');
@@ -3218,7 +3119,6 @@ include 'header.php';
                         }
                         var assignBtn = '';
                         if (!isFarmOrderRow(row) && parseInt(category.id, 10) !== 3) {
-                            assignBtn = '<button type="button" class="btn-assign-driver" data-order-id="' + data + '" data-status-id="' + (row.status_id || '') + '" title="' + assignTooltip + '" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 12px;background:linear-gradient(135deg,#ff9800 0%,#ef6c00 100%);color:#fff;border:none;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 2px 6px rgba(239,108,0,0.3);"><i class="fa fa-car"></i></button>';
                         }
                         return '<div class="action-buttons">' + viewBtn + ' ' + printBtn + (assignBtn ? (' ' + assignBtn) : '') + '</div>';
                     }
@@ -3524,6 +3424,9 @@ include 'header.php';
                 formData.append('driver_car_number', driverCarNumber);
             }
         }
+        
+        // Include pending shop/checkout orders on the admin orders dashboard
+        formData.append('include_pending', '1');
         
         $.ajax({
             url: API_BASE + 'orders_fetch_api.php',
@@ -4746,6 +4649,7 @@ include 'header.php';
         // Fetch order details
         var formData = new FormData();
         formData.append('order_id', orderId);
+        formData.append('include_pending', '1');
         
         $.ajax({
             url: API_BASE + 'orders_fetch_api.php',
@@ -4807,17 +4711,6 @@ include 'header.php';
             modalContent += '<div style="flex: 1; min-width: 150px;">';
             modalContent += '<div style="font-size: 12px; color: #666; margin-bottom: 4px;">' + createdByLabel + '</div>';
             modalContent += '<div style="font-size: 16px; font-weight: 500; color: #333;">' + order.created_by + '</div>';
-            modalContent += '</div>';
-        }
-        
-        // QR Code
-        if (order.qr_image) {
-            // QR codes are stored in uploads folder at root level
-            var qrImageUrl = IMG_BASE + order.qr_image;
-            var qrCodeLabel = getTranslation('qr_code') || 'QR Code';
-            modalContent += '<div style="flex: 0 0 auto;">';
-            modalContent += '<div style="font-size: 12px; color: #666; margin-bottom: 4px; text-align: center;">' + qrCodeLabel + '</div>';
-            modalContent += '<img src="' + qrImageUrl + '" alt="' + qrCodeLabel + '" style="width: 80px; height: 80px; border: 2px solid #e0e0e0; border-radius: 8px; padding: 4px; background: #fff;">';
             modalContent += '</div>';
         }
         
@@ -4912,22 +4805,7 @@ include 'header.php';
             modalContent += createField(getTranslation('address'), order.address, 'col-md-4 col-sm-6');
         }
         
-        // Location (lat/long) - show map link when available
-        if (order.latitude != null && order.longitude != null && order.latitude !== '' && order.longitude !== '') {
-            var lat = parseFloat(order.latitude);
-            var lng = parseFloat(order.longitude);
-            if (!isNaN(lat) && !isNaN(lng)) {
-                var locationLabel = getTranslation('location') || 'Location';
-                if (locationLabel === 'location') locationLabel = 'Location';
-                var mapUrl = 'https://www.google.com/maps?q=' + lat + ',' + lng;
-                var viewOnMapText = getTranslation('view_on_map') || 'View on map';
-                if (viewOnMapText === 'view_on_map') viewOnMapText = 'View on map';
-                modalContent += '<div class="' + (getCurrentLang() === 'ar' ? 'col-md-4 col-sm-6' : 'col-md-4 col-sm-6') + '" style="margin-bottom: 15px;">';
-                modalContent += '<div class="view-modal-label" style="margin-bottom: 6px; font-weight: 600; color: #333;">' + locationLabel + '</div>';
-                modalContent += '<div class="view-modal-value"><a href="' + mapUrl + '" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 6px; color: #1976d2; text-decoration: none; font-weight: 500;"><i class="fa fa-map-marker" style="font-size: 18px;"></i> ' + viewOnMapText + '</a></div>';
-                modalContent += '</div>';
-            }
-        }
+
         
         // Note
         if (order.note) {

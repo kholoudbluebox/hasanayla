@@ -1,5 +1,5 @@
 <?php
-header('Content-Type: application/json');
+header('Content-Type: application/json; charset=utf-8');
 include "../includes/functions.php";
 global $conn_pdo;
 
@@ -12,9 +12,12 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 $category_id = isset($_POST['category_id']) ? intval($_POST['category_id']) : 0;
 $name        = isset($_POST['name']) ? trim($_POST['name']) : null;
 $parent_id   = isset($_POST['parent_id']) ? intval($_POST['parent_id']) : null;
+if ($parent_id === 0) {
+    $parent_id = null; // top-level categories use NULL, not 0
+}
 $image_name  = null;
 // notify_admin 0 for not want and 1 for want
-$notify_admin = isset($_POST['notify_admin']) ? intval($_POST['notify_admin']) : 0;
+$notify_admin = isset($_POST['notify_admin']) ? intval($_POST['notify_admin']) : null;
 
 if ($category_id <= 0) {
     http_response_code(400);

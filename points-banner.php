@@ -43,7 +43,7 @@ include 'header.php';
         }
         .single-input-item input[type="file"]:focus {
             outline: none;
-            border-color: #7da04c;
+            border-color: #ffffff;
             box-shadow: 0 0 0 3px rgba(125, 160, 76, 0.1);
         }
         .error-message {
@@ -127,7 +127,7 @@ include 'header.php';
                         <div id="pointsBannerContent">
                             <!-- Content will be loaded dynamically -->
                             <div style="text-align: center; padding: 40px;">
-                                <i class="fa fa-spinner fa-spin" style="font-size: 32px; color: #7da04c;"></i>
+                                <i class="fa fa-spinner fa-spin" style="font-size: 32px; color: #ffffff;"></i>
                                 <p style="margin-top: 15px; color: #666;">Loading...</p>
                             </div>
                         </div>
@@ -188,7 +188,7 @@ include 'header.php';
     // Load banner data
     function loadPointsBannerManagement() {
         var $content = $('#pointsBannerContent');
-        $content.html('<div style="text-align: center; padding: 40px;"><i class="fa fa-spinner fa-spin" style="font-size: 32px; color: #7da04c;"></i><p style="margin-top: 15px; color: #666;" data-translate="loading">' + getTranslation('loading') + '</p></div>');
+        $content.html('<div style="text-align: center; padding: 40px;"><i class="fa fa-spinner fa-spin" style="font-size: 32px; color: #ffffff;"></i><p style="margin-top: 15px; color: #666;" data-translate="loading">' + getTranslation('loading') + '</p></div>');
         
         $.ajax({
             url: API_BASE + 'points_banner_fetch_api.php',

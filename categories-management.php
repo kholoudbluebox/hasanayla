@@ -1,6 +1,7 @@
 <?php 
 include 'header.php';
 ?>
+
 <!-- Leaflet + Places (farms product location picker — same stack as chat order map) -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
 <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAO3b4WrG-2FolonlpDqo1YNk2a2Xml1VA&libraries=places&language=ar&region=JO"></script>
@@ -36,8 +37,8 @@ include 'header.php';
                         </button>
                     </div>
                     
-                    <!-- Add Category Button (only for subcategories) -->
-                    <div id="addCategoryBtnContainer" style="display: none; margin-bottom: 20px; text-align: right;">
+                    <!-- Add Category Button (main categories and subcategories) -->
+                    <div id="addCategoryBtnContainer" style="display: block; margin-bottom: 20px; text-align: right;">
                         <button class="btn-add-category" onclick="openAddCategoryModal()" style="background: #4caf50; color: #fff; border: none; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 600;">
                             <i class="fa fa-plus" style="margin-right: 8px;"></i>
                             <span data-translate="add_category"><?php echo t('add_category') ?: 'Add Category'; ?></span>
@@ -88,7 +89,7 @@ include 'header.php';
             <div class="category-modal-body">
                 <form id="categoryForm">
                     <input type="hidden" id="categoryId" name="category_id" value="">
-                    <input type="hidden" id="parentCategoryId" name="parent_id" value="0">
+                    <input type="hidden" id="parentCategoryId" name="parent_id" value="">
                     
                     <div class="form-group">
                         <label data-translate="category_name"><?php echo t('category_name') ?: 'Category Name'; ?></label>
@@ -1180,8 +1181,8 @@ include 'header.php';
             card.appendChild(name);
             
             // Only add action buttons for subcategories (not main categories)
-            if (!isMain) {
-                const actions = document.createElement('div');
+if (true) {
+                    const actions = document.createElement('div');
                 actions.className = 'category-actions';
                 
                 const editBtn = document.createElement('button');
@@ -1275,7 +1276,7 @@ include 'header.php';
         document.getElementById('subCategoriesContainer').style.display = 'none';
         document.getElementById('productsContainer').style.display = 'none';
         document.getElementById('backToMainCategories').style.display = 'none';
-        document.getElementById('addCategoryBtnContainer').style.display = 'none'; // Hide add button for main categories
+        document.getElementById('addCategoryBtnContainer').style.display = 'block';
         document.getElementById('addProductBtnContainer').style.display = 'none';
         document.getElementById('categoryNameHeader').style.display = 'none';
         currentParentId = null;
@@ -2601,7 +2602,7 @@ include 'header.php';
     window.openAddCategoryModal = function() {
         document.getElementById('categoryForm').reset();
         document.getElementById('categoryId').value = '';
-        document.getElementById('parentCategoryId').value = currentParentId || 0;
+        document.getElementById('parentCategoryId').value = currentParentId || '';
         document.getElementById('categoryImagePreview').innerHTML = '';
         document.getElementById('categoryError').style.display = 'none';
         document.getElementById('categoryModalTitle').textContent = getTranslation('add_category', 'Add Category');
@@ -2613,7 +2614,7 @@ include 'header.php';
         document.getElementById('categoryForm').reset();
         document.getElementById('categoryId').value = category.id;
         document.getElementById('categoryName').value = category.name || '';
-        document.getElementById('parentCategoryId').value = category.parent_id || 0;
+        document.getElementById('parentCategoryId').value = (category.parent_id === null || category.parent_id === undefined || category.parent_id === '') ? '' : category.parent_id;
         document.getElementById('categoryImagePreview').innerHTML = '';
         document.getElementById('categoryError').style.display = 'none';
         document.getElementById('categoryModalTitle').textContent = getTranslation('edit_category', 'Edit Category');
@@ -2698,46 +2699,70 @@ include 'header.php';
     });
     
     // Handle category form submission
-    document.getElementById('categoryForm').addEventListener('submit', function(e) {
-        e.preventDefault();
-        
-        const errorDiv = document.getElementById('categoryError');
-        errorDiv.style.display = 'none';
-        
-        const formData = new FormData(this);
-        const categoryId = document.getElementById('categoryId').value;
-        
-        const url = categoryId ? API_BASE + 'category_update_api.php' : API_BASE + 'category_insert_api.php';
-        
-        $.ajax({
-            url: url,
-            type: 'POST',
-            data: formData,
-            processData: false,
-            contentType: false,
-            dataType: 'json',
-            success: function(response) {
-                if (response.status === 'success') {
-                    showToast(getTranslation('category_saved', 'Category saved successfully'), 'success');
-                    closeCategoryModal();
-                    if (currentParentId) {
-                        loadSubCategories(currentParentId);
-                    } else {
-                        loadMainCategories();
-                    }
+   document.getElementById('categoryForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const errorDiv = document.getElementById('categoryError');
+    errorDiv.style.display = 'none';
+
+    const formData = new FormData();
+
+    const categoryId = document.getElementById('categoryId').value;
+    const name = document.getElementById('categoryName').value;
+    const parentId = document.getElementById('parentCategoryId').value || '';
+    const image = document.getElementById('categoryImage').files[0];
+
+    formData.append('name', name);
+    formData.append('parent_id', parentId);
+
+    if (image) {
+        formData.append('image', image);
+    }
+
+    if (categoryId) {
+        formData.append('category_id', categoryId);
+    }
+
+    const url = categoryId 
+        ? API_BASE + 'category_update_api.php'
+        : API_BASE + 'category_insert_api.php';
+
+    $.ajax({
+        url: url,
+        type: 'POST',
+        data: formData,
+        processData: false,
+        contentType: false,
+        dataType: 'json',
+        success: function(response) {
+            if (response.status === 'success') {
+                showToast('تم الحفظ بنجاح', 'success');
+                closeCategoryModal();
+
+                if (currentParentId) {
+                    loadSubCategories(currentParentId);
                 } else {
-                    errorDiv.textContent = response.message || getTranslation('error_saving_category', 'Error saving category');
-                    errorDiv.style.display = 'block';
+                    loadMainCategories();
                 }
-            },
-            error: function(xhr) {
-                const errorMsg = xhr.responseJSON ? xhr.responseJSON.message : getTranslation('error_saving_category', 'Error saving category');
-                errorDiv.textContent = errorMsg;
+            } else {
+                errorDiv.textContent = response.message || 'خطأ في الحفظ';
                 errorDiv.style.display = 'block';
             }
-        });
+        },
+        error: function(xhr) {
+            console.error(xhr.responseText);
+            let errorMsg = 'حدث خطأ غير متوقع. يرجى المحاولة لاحقاً.';
+            try {
+                const parsed = xhr.responseJSON || JSON.parse(xhr.responseText);
+                if (parsed && parsed.message) {
+                    errorMsg = parsed.message;
+                }
+            } catch (e) {}
+            errorDiv.textContent = errorMsg;
+            errorDiv.style.display = 'block';
+        }
     });
-    
+});
     // Initialize on page load
     // Save current state to localStorage
     function saveCurrentState() {
@@ -2793,7 +2818,7 @@ include 'header.php';
         
         // Try to restore saved state, otherwise load main categories
         if (!restoreSavedState()) {
-            loadMainCategories();
+            showMainCategories();
         }
         
         // Update translations

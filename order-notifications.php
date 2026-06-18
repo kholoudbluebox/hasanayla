@@ -123,12 +123,12 @@
         border: 1px solid #ffcc80;
     }
     .driver-btn-decline { background: linear-gradient(135deg, #f44336 0%, #c62828 100%); }
-    .driver-btn-details { background: linear-gradient(135deg, #7da04c 0%, #5e7e34 100%); margin:0 14px 12px; width:calc(100% - 28px); }
+    .driver-btn-details { background: linear-gradient(135deg, #ffffff 0%, #5e7e34 100%); margin:0 14px 12px; width:calc(100% - 28px); }
     .driver-order-details { display:none; padding:0 14px 14px; }
     .driver-order-details.open { display:block; }
     .driver-detail-box { background:#fafafa; border:1px solid #ececec; border-radius:8px; padding:10px; font-size:12px; }
     .loading-driver-notifications, .empty-driver-notifications { grid-column:1/-1; text-align:center; padding:45px 12px; color:#6e6e6e; }
-    .loading-driver-notifications i { font-size:34px; color:#7da04c; margin-bottom:12px; }
+    .loading-driver-notifications i { font-size:34px; color:#ffffff; margin-bottom:12px; }
     .driver-notification-message { margin-bottom:14px; border-radius:8px; padding:10px 12px; font-size:13px; font-weight:600; }
     .driver-notification-message.success { background:#e8f5e9; color:#2e7d32; }
     .driver-notification-message.error { background:#ffebee; color:#c62828; }
@@ -294,7 +294,7 @@
                 ? '<div class="driver-order-actions"><button type="button" class="driver-btn driver-btn-accept" style="background:linear-gradient(135deg,#1e88e5 0%,#1565c0 100%);">'+tt('تم قبول الطلب','Order Accepted')+'</button></div>'
                 : '<div class="driver-order-actions"><button type="button" class="driver-btn driver-btn-decline btn-decline-order">'+tt('رفض الطلب','Decline Order')+'</button><button type="button" class="'+acceptBtnClass+'"'+acceptBtnAttrs+'>'+tt('قبول الطلب','Accept Order')+'</button></div>';
             return '<div class="driver-order-card" data-order-id="'+esc(o.order_id)+'">'+
-                '<div class="driver-order-card-head"><div><div class="driver-order-no">#'+esc(orderNo(o))+'</div><div class="driver-order-date">'+esc(formatOrderDateTime(o.order_date, o.created_at))+'</div></div><span class="driver-status-chip" style="background:'+esc(o.status_color || '#7da04c')+';">'+esc(getLocalizedStatusName(o))+'</span></div>'+
+                '<div class="driver-order-card-head"><div><div class="driver-order-no">#'+esc(orderNo(o))+'</div><div class="driver-order-date">'+esc(formatOrderDateTime(o.order_date, o.created_at))+'</div></div><span class="driver-status-chip" style="background:'+esc(o.status_color || '#ffffff')+';">'+esc(getLocalizedStatusName(o))+'</span></div>'+
                 '<div class="driver-order-card-body">'+
                 '<p class="driver-order-meta"><i class="fa fa-user"></i> '+tt('العميل','Client')+': '+esc(o.client_name || '-')+'</p>'+
                 '<p class="driver-order-meta"><i class="fa fa-map-marker"></i> '+tt('العنوان','Address')+': '+esc(o.address || '-')+'</p>'+

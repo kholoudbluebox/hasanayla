@@ -1,5 +1,5 @@
 <?php
-header('Content-Type: application/json');
+header('Content-Type: application/json; charset=utf-8');
 include "../includes/functions.php";
 global $conn_pdo;
 
@@ -11,6 +11,9 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 $name      = isset($_POST['name']) ? trim($_POST['name']) : '';
 $parent_id = isset($_POST['parent_id']) ? intval($_POST['parent_id']) : 0;
+if ($parent_id === 0) {
+    $parent_id = null; // top-level categories use NULL, not 0
+}
 $image_name = null;
 
 if (empty($name)) {

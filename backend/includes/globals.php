@@ -4,8 +4,15 @@ if (!defined('GLOBALS_LOADED')) {
     
     $where = "local";
     if($where == "local" ) {
-        if (!defined("Root")) define("Root", "http://localhost/arevents_app/");
-        if (!defined("PROJECT_ROOT")) define("PROJECT_ROOT", $_SERVER['DOCUMENT_ROOT'] . "/arevents_app/");
+        // Auto-detect local project folder (works for hasanayla, arevents_app, etc.)
+        $projectDir = realpath(__DIR__ . '/../..');
+        $docRoot = realpath($_SERVER['DOCUMENT_ROOT'] ?? '');
+        $relativePath = ($projectDir && $docRoot && strpos($projectDir, $docRoot) === 0)
+            ? str_replace('\\', '/', substr($projectDir, strlen($docRoot)))
+            : '/hasanayla';
+        $localRoot = 'http://localhost' . $relativePath . '/';
+        if (!defined("Root")) define("Root", $localRoot);
+        if (!defined("PROJECT_ROOT")) define("PROJECT_ROOT", rtrim(str_replace('\\', '/', $projectDir), '/') . '/');
         if (!defined("server")) define("server","localhost");
         if (!defined("username")) define("username","root");
         if (!defined("password")) define("password", "");

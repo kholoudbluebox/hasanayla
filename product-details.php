@@ -433,16 +433,16 @@
     background: #fff;
 }
 .product-option-item:hover {
-    border-color: #7da04c;
+    border-color: #ffffff;
     background: #f8f9fa;
 }
 .product-option-item.selected {
-    border-color: #7da04c;
+    border-color: #ffffff;
     background: #e8f5e9;
     box-shadow: 0 2px 8px rgba(125, 160, 76, 0.2);
 }
 .product-option-item.selected strong {
-    color: #7da04c;
+    color: #ffffff;
 }
 
 /* Color Option Styles - Circular Color Swatches */
@@ -460,13 +460,13 @@
 }
 
 .product-option-color:hover {
-    border-color: #7da04c !important;
+    border-color: #ffffff !important;
     transform: scale(1.1);
     box-shadow: 0 4px 8px rgba(125, 160, 76, 0.3);
 }
 
 .product-option-color.selected {
-    border-color: #7da04c !important;
+    border-color: #ffffff !important;
     border-width: 4px !important;
     box-shadow: 0 0 0 2px rgba(125, 160, 76, 0.2), 0 4px 8px rgba(125, 160, 76, 0.3) !important;
     transform: scale(1.15);
@@ -613,7 +613,7 @@
                         $messageDiv.fadeOut();
                     }, 3000);
                 }
-            }
+            } 
             
             // Handle Order Now button click
             $orderBtn.on('click', function(e) {
@@ -692,60 +692,35 @@
                 // Get user_id from hidden field (fetched based on main_category_id/job_id)
                 var userId = $('#user_id').val();
                 
-                // Prepare form data
-                var formData = new FormData();
-                formData.append('client_id', clientId);
-                formData.append('category_id', categoryId);
-                formData.append('message_type', 'product');
-                formData.append('message', JSON.stringify(productData));
-                // Ensure sender_id is always the logged-in user ID
-                formData.append('sender_id', clientId);
-                formData.append('created_by', clientId);
-                if (userId) {
-                    formData.append('user_id', userId);
-                }
-                
-                console.log('Sending order request to API...', {
-                    clientId: clientId,
-                    sender_id: clientId,
-                    created_by: clientId,
-                    category_id: categoryId,
-                    user_id: userId
-                });
-                
-                // Make API call
-                $.ajax({
-                    url: API_BASE + 'conversation_reply_mobile_api.php',
-                    type: 'POST',
-                    data: formData,
-                    processData: false,
-                    contentType: false,
-                    dataType: 'json',
-                    success: function(response) {
-                        console.log('API response:', response);
-                        $btn.prop('disabled', false).html(originalText);
-                        
-                        if (response.status === 'success') {
-                            showMessage(<?php echo json_encode(t('order_placed_successfully_opening_chat')); ?>, 'success');
-                            // Redirect to chat page with category_id parameter
-                            setTimeout(function() {
-                                window.location.href = 'chat.php?category_id=' + categoryId;
-                            }, 1500);
-                        } else {
-                            showMessage(response.message || 'Failed to place order. Please try again.', 'danger');
-                        }
-                    },
-                    error: function(xhr, status, error) {
-                        console.error('API error:', {status: status, error: error, response: xhr.responseText});
-                        $btn.prop('disabled', false).html(originalText);
-                        
-                        var errorMessage = 'Failed to place order. Please try again.';
-                        if (xhr.responseJSON && xhr.responseJSON.message) {
-                            errorMessage = xhr.responseJSON.message;
-                        }
-                        showMessage(errorMessage, 'danger');
-                    }
-                });
+// إضافة المنتج للسلة
+
+let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+
+let existing = cart.find(item =>
+    item.id == productData.id &&
+    item.selected_option == productData.selected_option
+);
+
+if (existing) {
+
+    existing.qty++;
+
+} else {
+
+    cart.push({
+        id: productData.id,
+        name: productData.name,
+        image: '<?php echo IMG; ?>' + productData.main_image,
+        price: parseFloat(productData.selected_price || productData.price),
+        selected_option: productData.selected_option || '',
+        qty: 1
+    });
+
+}
+
+localStorage.setItem('cart', JSON.stringify(cart));
+
+window.location.href = 'cart.php';
             });
             
             console.log('Order Now button handler attached successfully!');

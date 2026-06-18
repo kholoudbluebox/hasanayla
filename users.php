@@ -38,11 +38,10 @@ include 'header.php';
                             <div class="users-list-toolbar" style="margin-bottom: 18px;">
                                 <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: center; margin-bottom: 12px;">
                                     <button type="button" id="listModeUsersBtn" class="users-list-mode-btn active" data-translate-label="users">مستخدمين</button>
-                                    <button type="button" id="listModeDriversBtn" class="users-list-mode-btn" data-translate-label="drivers">سائقين</button>
+                                  <!--  <button type="button" id="listModeDriversBtn" class="users-list-mode-btn" data-translate-label="drivers">سائقين</button> -->
                                 </div>
-                                <div id="usersListJobChips" style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; min-height: 40px;"></div>
+                                <!--<div id="usersListJobChips" style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; min-height: 40px;"></div> -->
                             </div>
-                            
                             <!-- Table container -->
                             <div class="table-container">
                                 <table class="table table-striped table-bordered" id="usersTable" style="width: 100%;">
@@ -637,7 +636,7 @@ include 'header.php';
     }
     
     .password-toggle:hover {
-        color: #7da04c !important;
+        color: #ffffff !important;
     }
     
     /* RTL support for password toggle */

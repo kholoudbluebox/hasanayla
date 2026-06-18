@@ -1,5 +1,5 @@
 <?php
-header('Content-Type: application/json');
+header('Content-Type: application/json; charset=utf-8');
 include "../includes/functions.php";
 global $conn_pdo;
 
@@ -42,7 +42,7 @@ try {
     echo json_encode([
         'status' => 'success',
         'data'   => $categories
-    ]);
+    ], JSON_UNESCAPED_UNICODE);
 
 } catch (PDOException $e) {
     error_log("Fetch Categories حدث خطأ غير متوقع. " . $e->getMessage());

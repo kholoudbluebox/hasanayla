@@ -25,7 +25,7 @@ include 'header.php';
             font-size: 15px; background: #fff; color: #333;
         }
         .single-input-item input[type="file"]:focus {
-            outline: none; border-color: #7da04c; box-shadow: 0 0 0 3px rgba(125, 160, 76, 0.1);
+            outline: none; border-color: #ffffff; box-shadow: 0 0 0 3px rgba(125, 160, 76, 0.1);
         }
         #welcomeMessageMsg { padding: 12px 15px; border-radius: 4px; margin-bottom: 20px; }
         #welcomeMessageMsg.alert-success { background-color: #d4edda; border: 1px solid #c3e6cb; color: #155724; }

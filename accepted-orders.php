@@ -113,7 +113,7 @@
     .accepted-btn { border:none; border-radius:8px; padding:9px 10px; font-size:13px; font-weight:700; color:#fff; cursor:pointer; flex:1; }
     .accepted-btn-delivered { background:linear-gradient(135deg,#8bc34a 0%,#689f38 100%); }
     .accepted-btn-return { background:linear-gradient(135deg,#f44336 0%,#c62828 100%); }
-    .accepted-btn-details { background: linear-gradient(135deg, #7da04c 0%, #5e7e34 100%); margin:0 14px 12px; width:calc(100% - 28px); }
+    .accepted-btn-details { background: linear-gradient(135deg, #ffffff 0%, #5e7e34 100%); margin:0 14px 12px; width:calc(100% - 28px); }
     .accepted-details { display:none; padding:0 14px 14px; }
     .accepted-details.open { display:block; }
     .accepted-detail-box { background:#fafafa; border:1px solid #ececec; border-radius:8px; padding:10px; font-size:12px; color:#444; }

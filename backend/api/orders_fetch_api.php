@@ -122,7 +122,15 @@ try {
         $sql .= " WHERE 1=1";
     }
     
-    $sql .= " AND s.id NOT IN (6, 7)"; // Exclude "معلق" and "مرفوض" statuses
+    // Staff/admin lists hide pending/rejected by default; clients and admin dashboard can include them
+    $include_pending = isset($_POST['include_pending']) ? intval($_POST['include_pending']) : 0;
+    if (empty($client_id)) {
+        if ($include_pending === 1) {
+            $sql .= " AND s.id NOT IN (7)"; // Admin dashboard: show pending shop/chat orders, hide rejected
+        } else {
+            $sql .= " AND s.id NOT IN (6, 7)"; // Exclude "معلق" and "مرفوض" statuses
+        }
+    }
 
     // Add filters
     if (!empty($client_id)) {

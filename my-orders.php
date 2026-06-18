@@ -130,6 +130,15 @@ window.MY_ORDERS_T = {
     }
     table.dataTable tbody tr:hover { background: #f9f9f9; }
     
+    table.dataTable tbody tr.order-row-highlight {
+        background: #e8f5e9 !important;
+        box-shadow: inset 0 0 0 2px #4caf50;
+    }
+    
+    table.dataTable tbody tr.order-row-highlight td {
+        background: transparent !important;
+    }
+    
     .dt-buttons {
         margin-bottom: 20px;
         display: flex;
@@ -752,7 +761,7 @@ window.MY_ORDERS_T = {
             }
             
             var userData = JSON.parse(userDataStr);
-            if (!userData || !userData.id) {
+            if (!userData || !(userData.id || userData.user_id)) {
                 window.location.href = 'login.php';
                 return null;
             }
@@ -779,7 +788,7 @@ window.MY_ORDERS_T = {
     // Get user ID
     function getUserId() {
         var userData = checkUserLogin();
-        return userData ? userData.id : null;
+        return userData ? (userData.id || userData.user_id) : null;
     }
     
     // Fetch orders from API
@@ -839,6 +848,7 @@ window.MY_ORDERS_T = {
                     allOrders = response.data;
                     console.log('Loaded', allOrders.length, 'orders for user');
                     renderOrders();
+                    handleCheckoutSuccessRedirect();
                 } else {
                     console.log('No orders found or API returned error');
                     showNoOrders();
@@ -894,6 +904,42 @@ window.MY_ORDERS_T = {
         return parts.length ? parts.join('; ') : '-';
     }
     
+    function handleCheckoutSuccessRedirect() {
+        var urlParams = new URLSearchParams(window.location.search);
+        var successOrderId = urlParams.get('success');
+        if (!successOrderId) {
+            return;
+        }
+
+        var orderLabel = '#' + successOrderId;
+        var successMessage = (getTranslation('order placed successfully') || 'Order placed successfully!') +
+            ' ' + (getTranslation('order_id') || 'Order ID') + ': ' + orderLabel;
+
+        showToast(successMessage, 'success', getTranslation('success') || 'Success');
+
+        setTimeout(function() {
+            if (!ordersDataTable) {
+                return;
+            }
+
+            ordersDataTable.rows().every(function() {
+                var row = this.data();
+                var rowOrderId = String(row.order_id || row.id || '');
+                if (rowOrderId === String(successOrderId)) {
+                    var node = this.node();
+                    if (node) {
+                        $(node).addClass('order-row-highlight');
+                        node.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                }
+            });
+        }, 400);
+
+        if (window.history && window.history.replaceState) {
+            window.history.replaceState({}, document.title, 'my-orders.php');
+        }
+    }
+
     // Render orders with DataTable (same pattern as my-account.php)
     function renderOrders() {
         if (allOrders.length === 0) {

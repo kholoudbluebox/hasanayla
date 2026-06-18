@@ -41,7 +41,7 @@ $return_url = isset($_GET['return_url']) ? $_GET['return_url'] : '';
         }
         .single-input-item input:focus {
             outline: none;
-            border-color: #7da04c;
+            border-color: #ffffff;
             box-shadow: 0 0 0 3px rgba(125, 160, 76, 0.1);
         }
         .single-input-item input.is-invalid {
@@ -78,7 +78,7 @@ $return_url = isset($_GET['return_url']) ? $_GET['return_url'] : '';
             align-items: center !important;
             justify-content: center !important;
             margin: 0 !important;
-            background-color: #7da04c !important;
+            background-color: #ffffff !important;
             color: #ffffff !important;
             border: none !important;
             min-height: 52px !important;
@@ -116,7 +116,7 @@ $return_url = isset($_GET['return_url']) ? $_GET['return_url'] : '';
         #registerBtn:disabled {
             opacity: 0.65 !important;
             cursor: not-allowed !important;
-            background-color: #7da04c !important;
+            background-color: #ffffff !important;
             box-shadow: none !important;
             transform: none !important;
         }
@@ -208,7 +208,7 @@ $return_url = isset($_GET['return_url']) ? $_GET['return_url'] : '';
         }
         
         .password-toggle:hover {
-            color: #7da04c !important;
+            color: #ffffff !important;
         }
         
         /* RTL support for password toggle */
@@ -286,7 +286,7 @@ $return_url = isset($_GET['return_url']) ? $_GET['return_url'] : '';
           </button>
           <div class="modal-body" style="padding: 40px 30px;">
             <div style="text-align: center; margin-bottom: 25px;">
-              <i class="fa fa-mobile" style="font-size: 48px; color: #7da04c; margin-bottom: 15px;"></i>
+              <i class="fa fa-mobile" style="font-size: 48px; color: #ffffff; margin-bottom: 15px;"></i>
               <h4 style="margin-bottom: 10px; font-weight: 600;" data-translate="verify_otp"><?php echo t('verify_otp'); ?></h4>
               <p style="color: #666; font-size: 14px;" data-translate="otp_sent"><?php echo t('otp_sent'); ?></p>
             </div>

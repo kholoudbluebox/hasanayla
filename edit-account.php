@@ -46,7 +46,7 @@ include 'header.php';
         }
         .single-input-item input:focus {
             outline: none;
-            border-color: #7da04c;
+            border-color: #ffffff;
             box-shadow: 0 0 0 3px rgba(125, 160, 76, 0.1);
         }
         .single-input-item input.is-invalid {
@@ -135,7 +135,7 @@ include 'header.php';
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #7da04c;
+            color: #ffffff;
             font-size: 100px;
             position: absolute;
             top: 0;
@@ -148,7 +148,7 @@ include 'header.php';
             width: 52px;
             height: 52px;
             border-radius: 50%;
-            background: #7da04c;
+            background: #ffffff;
             border: 4px solid #ffffff;
             display: flex;
             align-items: center;

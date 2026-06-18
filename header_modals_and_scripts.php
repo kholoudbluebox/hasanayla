@@ -15,7 +15,7 @@
             <div id="pointsModalContent">
               <div style="margin-bottom: 20px;">
                 <p style="color: #666; margin-bottom: 8px; font-size: 14px;">إجمالي النقاط</p>
-                <h3 style="font-size: 32px; font-weight: 700; color: #7da04c; margin: 0;" id="pointsModalTotal">0 AREPoints</h3>
+                <h3 style="font-size: 32px; font-weight: 700; color: #ffffff; margin: 0;" id="pointsModalTotal">0 AREPoints</h3>
               </div>
               
               <div style="margin-bottom: 20px; padding: 15px; background: #f8f9fa; border-radius: 8px;">
@@ -23,9 +23,9 @@
                 <h4 style="font-size: 24px; font-weight: 600; color: #333; margin: 0;" id="pointsModalWithdrawable">0 AREPoints</h4>
               </div>
               
-              <div style="margin-bottom: 25px; padding: 15px; background: #e8f5e9; border-radius: 8px; border: 2px solid #7da04c;">
+              <div style="margin-bottom: 25px; padding: 15px; background: #e8f5e9; border-radius: 8px; border: 2px solid #ffffff;">
                 <p style="color: #666; margin-bottom: 8px; font-size: 14px;">القيمة النقدية القابلة للسحب</p>
-                <h4 style="font-size: 24px; font-weight: 600; color: #7da04c; margin: 0;" id="pointsModalCash">0 JOD</h4>
+                <h4 style="font-size: 24px; font-weight: 600; color: #ffffff; margin: 0;" id="pointsModalCash">0 JOD</h4>
               </div>
               
               <div style="margin-bottom: 20px;">
@@ -54,7 +54,7 @@
           </button>
           <div class="modal-body" style="text-align: center; padding: 40px 30px;">
             <div style="margin-bottom: 20px;">
-              <i class="fa fa-sign-out" style="font-size: 48px; color: #7da04c; margin-bottom: 15px;"></i>
+              <i class="fa fa-sign-out" style="font-size: 48px; color: #ffffff; margin-bottom: 15px;"></i>
             </div>
             <h4 style="margin-bottom: 15px; font-weight: 600;" data-translate="confirm_logout"><?php echo t('confirm_logout'); ?></h4>
             <p style="margin-bottom: 30px; color: #666;" data-translate="logout_message"><?php echo t('logout_message'); ?></p>

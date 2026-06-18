@@ -25,7 +25,7 @@ include 'header.php';
                 <div class="col-lg-12">
                     <!-- Loading State -->
                     <div id="wishlistLoading" class="text-center" style="padding: 60px 20px;">
-                        <i class="fa fa-spinner fa-spin" style="font-size: 48px; color: #7da04c;"></i>
+                        <i class="fa fa-spinner fa-spin" style="font-size: 48px; color: #ffffff;"></i>
                         <p style="margin-top: 20px; color: #666;" data-translate="loading_wishlist"><?php echo t('loading_wishlist'); ?></p>
                     </div>
                     
